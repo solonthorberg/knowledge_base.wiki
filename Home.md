@@ -3,4 +3,4 @@
 ## Group Members
 - Sólon Thorberg Helgason - solon24
 - Ardís Marela Unnarsdóttir - ardis22
--Dagur Rökkvi Bergsson - dagurb25
+- Dagur Rökkvi Bergsson - dagurb25
