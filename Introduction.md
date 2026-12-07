@@ -104,7 +104,25 @@ Detection methods
 
 ## Pages 29-39 in lecture : Cyber Defence
 
+What is Cyber defence? it is acting in anticipation to oppose an attack through cyber and cognitive domains.
 
+## Three aspects
+* Anticipation 
+- Identify vulnerabilities.
+- Monitor threat intelligence (information about existing potential threats)
+- Intercept adversaries (attackers).
+
+* Cyber domain
+- Protect technical infrastructure.
+- Use threat hunting (actively searching for threats within system) , deception and honeypots (system designed to attract attackers and detect their activity).
+
+* Cognitive domain
+- Protect human decision-making.
+- Defend against social engineering and disinformation.
+
+
+Notes:
+*Firewall: A security mechanism that controls network traffic according to security rules.
 
 
 
