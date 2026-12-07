@@ -1,5 +1,7 @@
 # Lecture 07 - Computer Networks (Part 2)
 
+## Lecture Notes
+
 ### IPv4 Address
 - 32 bits, written as four decimal octets (0-255) separated by dots: 10.137.0.18.
 - High end bits are network identifier, low end bits are the host address, the boundary is variable.
@@ -30,8 +32,6 @@ SSH runs on almost every server: guessing passwords and usernames is the cheapes
 
 ### Tor
 Tor hides who is talking to whom from any single observer by routing through 3 relays with layered encryption, but an adversary who sees both ends can still correlate traffic, and the exit relay sees unencrypted content.
-
-## Lecture Notes
 
 ## Further Studies / QNA
 
