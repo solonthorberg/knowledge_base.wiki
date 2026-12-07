@@ -5,3 +5,4 @@
 - Ardís Marela Unnarsdóttir - ardis22
 - Dagur Rökkvi Bergsson - dagurb25
 - Massimiliano Bolognini - massimiliano26
+- Iðunn María Gunnarsdóttir - idunng24
