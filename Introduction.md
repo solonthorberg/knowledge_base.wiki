@@ -6,11 +6,11 @@ Attack surface is all the potential vulnerabilities in a system that an attacker
 
 ## Three types of Attack Surface 
 
-# 1. Digital surface (Software and Networks)
+### 1. Digital surface (Software and Networks)
 
-# 2. Physical Surface (Hardware and Access)
+### 2. Physical Surface (Hardware and Access)
 
-# 3. Human Surface (People and Procedures)
+### 3. Human Surface (People and Procedures)
 
 
 
