@@ -133,11 +133,14 @@ Firewall: A security mechanism that controls network traffic according to securi
 
 ## CIA : three goals of computer security
 
-* C - confidentiality
-Preventing 
+* C - confidentiality. Preventing unauthorized disclosure of info, only authorized people can have access.
 
-* I - Integrity 
+* I - Integrity. prevent unauthorized modification, info should be accurate and trustworthy.
 
-* A - availability
+* A - availability. The systems need to be usable when available, authorized users should be able to access services.
 
+Notes:
+The CIA model is simplified and doesnt cover authenticity, non repudiation, accountability and privay.
+
+CONTINUE TOMORROW IM AT PAGE 34
 
