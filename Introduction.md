@@ -66,6 +66,45 @@ Note: Attacker doesn't need to hack a software, they can exploit people and othe
 * Some organisations temporarily shut down their email systems to stop it spreading.
 
 ## Aurora Generator Test (2007)
+* Microsoft Word 97 macro virus that also acted as a worm.
+* Spread through infected Word documents and emails.
+* Read 50 entries from a Microsoft address book and emailed itself to them.
+* Caused major disruptions to email services.
+* Some organisations temporarily shut down their email systems to stop it spreading.
+
+## Ukrainian Power Grid Attack (2015)
+* Occurred on 23 December 2015.
+* Suspected attacker: Sandworm group.
+* Phishing was used to obtain administrator credentials.
+* BlackEnergy malware was involved.
+* KillDisk wiped systems and prevented rebooting.
+* TDoS overwhelmed the telephone call centre.
+* Around 225,000 consumers lost electricity for 1–6 hours.
+
+TDoS : overwhelming telephone services so that real users cant get through.
+
+## Mirai Botnet (2016)
+* Mirai scanned the internet for IoT devices using factory-default login credentials.
+* Infected devices became part of a botnet.
+* The botnet launched record-breaking DDoS attacks.
+* Caused outages affecting Amazon, Twitter, Netflix, GitHub, Spotify, PayPal, Reddit and Airbnb.
+
+DDoS : multiple devices overwhelm a system so that it is unusable
+
+## Malware mechanisms
+* Worm - malware that spreads across computers and networks
+* Trojan - Malware hidden inside software 
+* Ransomware - Malware that encrypts data and demands payment 
+* Persistent - Malware that survives reboot via services, tasks or rootkits
+* Command and control - Malware that remote control of compromised machines.
+
+Detection methods
+* Signature-based detection : recognises malware using previous identified patterns
+* Behaviour-based detection : identifies sus behaviour and detects new and perviously unknown malware.
+
+## Pages 29-39 in lecture : Cyber Defence
+
+
 
 
 
