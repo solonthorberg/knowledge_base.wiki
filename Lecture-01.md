@@ -142,5 +142,5 @@ Firewall: A security mechanism that controls network traffic according to securi
 Notes:
 The CIA model is simplified and doesnt cover authenticity, non repudiation, accountability and privay.
 
-CONTINUE TOMORROW IM AT PAGE 34
+CONTINUE TOMORROW IM AT PAGE 34/48
 
