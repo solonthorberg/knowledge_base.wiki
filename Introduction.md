@@ -124,5 +124,20 @@ Defend against social engineering and disinformation.
 Notes:
 Firewall: A security mechanism that controls network traffic according to security rules.
 
+## Main aspects
+* Prevention 
+* Detection
+* Response
+* Containment - limit the damage and prevent spreading
+* Recovery
+
+## CIA : three goals of computer security
+
+* C - confidentiality
+Preventing 
+
+* I - Integrity 
+
+* A - availability
 
 
