@@ -1,5 +1,12 @@
 # Lecture 07 - Computer Networks (Part 2)
 
+### IPv4 Address
+- 32 bits, written as four decimal octets (0-255) separated by dots: 10.137.0.18.
+- High end bits are network identifier, low end bits are the host address, the boundary is variable.
+
+### NAT: One Public Address, Many Hosts
+Router does Network Address Translation (NAT) for distinguishing devices by mapping ports to devices. The router replaces out coming packages with its own external IP address and assigns a free port which get written in the NAT table to identify devices.
+
 ### Remote Administration: Telnet vs SSH
 Telnet is in clear-text, passwords included and SSH is the encrypted replacement.
 
@@ -11,6 +18,15 @@ SSH runs on almost every server: guessing passwords and usernames is the cheapes
 - Slow the guessing down: fail2ban, rate limits, and a firewall rule for the addresses that administer the box.
 - Expose less: bind to a management network or require a jump host, rather than listening on the public Internet.
 
+### Virtual Private Networks (VPN)
+- What it is: an encrypted tunnel to a gateway.
+- Past that gateway, you are the gateway.
+- Buys: privacy on the path — hotel Wi-Fi, the ISP.
+- Buys: a different source address.
+- Does not buy anonymity: the operator sees every destination.
+- Does not fix a compromised laptop.
+- “No logs” is a vendor claim.
+- Trust moves; it does not disappear.
 
 ### Tor
 Tor hides who is talking to whom from any single observer by routing through 3 relays with layered encryption, but an adversary who sees both ends can still correlate traffic, and the exit relay sees unencrypted content.
@@ -33,6 +49,15 @@ Poisoned names: A DNS resolver is lied to, so the bank’s domain name gets mapp
 DNS poisoning is corrupting the caches of resolvers with false records, so users are sent to the wrong IP address. What can protect from this kind of attack are certificates created by Certificate Authorities, DNSSEC signatures, and random source ports and transaction IDs in DNS queries. Browsers let people know if a site's certificate does not match the domain before letting them access it. https://www.logicmonitor.com/deep-dive/dns-monitoring/dns-poisoning-attacks?lmrd_id=try-it-free-cta&lmrd_variant=start-evaluating-variant&lmrd_session_id=1796298043272-0.5805632415552272
 
 ## Terminology
+Man-in-the-middle (MITM): An attacker or device that secretly sits between two parties and relays or alters their communication.
+
+Resolver (DNS lookup): The server that does the lookup work to convert a domain name into an IP address, using its cache to answer faster when it can.
+
+DNS poisoning (cache poisoning): Corrupting a resolver's cache with false records so that domain names resolve to the attacker's IP address. Defenses include DNSSEC signatures, random source ports and transaction IDs, and browser certificate checks.
+
+DNSSEC (DNS Security Extensions): Adds cryptographic signatures to DNS records so resolvers can verify that answers are authentic and unmodified.
+
+Certificate Authority (CA): A trusted organization that issues digital certificates binding a domain name to a public key. Browsers warns you when a site's certificate does not match its domain.
 
 ## Tools and Commands
 - ping: Sends ICMP echo Request to check if a host is online.
