@@ -1,5 +1,20 @@
 # Lecture 07
 
+### Remote Administration: Telnet vs SSH
+Telnet is in clear-text, passwords included and SSH is the encrypted replacement.
+
+### Hardening SSH
+SSH runs on almost every server: guessing passwords and usernames is the cheapest attack there is.
+- Keys, no passwords: PasswordAuthentication no - a key cannot be guessed.
+- No root login: PermitRootLogin no - log in as yourself, then escalate deliberately.
+- Only the accounts that need it: AllowUsers, and disable the rest.
+- Slow the guessing down: fail2ban, rate limits, and a firewall rule for the addresses that administer the box.
+- Expose less: bind to a management network or require a jump host, rather than listening on the public Internet.
+
+
+### Tor
+Tor hides who is talking to whom from any single observer by routing through 3 relays with layered encryption, but an adversary who sees both ends can still correlate traffic, and the exit relay sees unencrypted content.
+
 ## Lecture Notes
 
 ## Further Studies / QNA
