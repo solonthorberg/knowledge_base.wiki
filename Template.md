@@ -1,6 +1,6 @@
 ## Lecture Notes
 
-## QNA
+## Further Studies / QNA
 
 ## Terminology
 
