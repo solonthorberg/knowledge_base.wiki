@@ -1,275 +1,121 @@
-
 # Lecture 5 – Cryptography
 
 ## Lecture Notes
 
-### 1. Introduction
+### 1. Cryptographic Primitives
 
-Cryptography is used to protect information through mathematical techniques. Different cryptographic primitives serve different security purposes, including confidentiality, integrity, authenticity, and non-repudiation.
+Different cryptographic tools have different purposes:
 
-An important lesson from this lecture is that choosing the correct cryptographic primitive matters just as much as implementing it correctly.
+- **Hash:** Detects changes to data but does not provide authentication by itself.
+- **Symmetric encryption:** Protects confidentiality using a shared key.
+- **Asymmetric encryption:** Uses a public/private key pair.
+- **MAC (HMAC):** Provides integrity and authenticity using a shared secret.
+- **Digital signature:** Uses a private key to sign and a public key to verify.
 
-### 2. Cryptographic Primitives
+Choosing the correct tool is important because no single method provides every security property.
 
+### 2. Hash Functions and Password Storage
 
-| Primitive | Main purpose | Important limitation |
-|---|---|---|
-| Hash function | Detect changes to data | Does not provide secrecy or authentication by itself |
-| Symmetric encryption | Protect confidentiality using a shared key | Encryption alone does not guarantee integrity |
-| Asymmetric encryption | Encrypt data using a public/private key pair | Slower than symmetric encryption |
-| MAC / HMAC | Verify message integrity and authenticity using a shared secret | Does not provide non-repudiation |
-| Digital signature | Verify integrity and authenticity | Requires a trusted public key |
+Cryptographic hash functions should provide preimage resistance, second-preimage resistance, and collision resistance.
 
+The Flame (2012) and SHAttered (2017) attacks showed weaknesses in MD5 and SHA-1 collision resistance.
 
-<p><strong><span>Example:</span></strong><span> If Alice wants to send Bob a confidential message, she can use encryption to hide its contents. If Bob also needs to verify that the message was not modified, they need an integrity-protection mechanism, such as authenticated encryption.</span></p><p><strong><span>Key takeaway:</span></strong><span> No single cryptographic primitive solves every security problem. The correct choice depends on what we want to protect and against which threats.</span></p><p><em><span>Source: T-401-ICYB, Lecture 5 – Cryptography, slides 9–17.</span></em></p>
+Passwords should not be stored in plaintext or hashed directly using fast functions such as SHA-256.
 
-### 3. Cryptographic Hash Functions
+- **Argon2id:** Recommended password hashing algorithm.
+- **Salt:** A unique random value stored with each password hash.
+- **Pepper:** An additional secret stored separately.
+- **Work factor:** Makes password guessing more expensive.
 
-A cryptographic hash function converts an input of any length into a fixed-size output called a **hash value** or **digest**.
+### 3. Random Numbers and Keys
 
-A cryptographic hash function should be deterministic, one-way, and resistant to certain types of attacks. Even a small change in the input should produce a significantly different hash value, known as the **avalanche effect**.
+Cryptographic keys must be unpredictable. A CSPRNG provides secure random values, unlike an ordinary PRNG.
 
-#### Important Security Properties
+The Debian OpenSSL bug (2008) showed how weak randomness can produce predictable keys.
 
-- **Preimage Resistance:** Given a hash value, it should be computationally difficult to find an input that produces that hash.
-- **Second-Preimage Resistance:** Given an existing input, it should be difficult to find a different input with the same hash.
-- **Collision Resistance:** It should be difficult to find any two different inputs that produce the same hash.
-- **Avalanche Effect:** A small change in the input should cause a substantial change in the output.
+The PlayStation 3 incident (2010) showed how reusing a signing nonce can expose a private key.
 
-#### Real-World Examples
+Private keys must be protected and replaced if compromised.
 
-**Flame Malware (2012):** Attackers exploited an MD5 collision to forge a Microsoft code-signing certificate. This demonstrated the security risks of weak collision resistance.
+### 4. Encryption and Key Exchange
 
-**SHAttered (2017):** Researchers demonstrated that two different PDF files could produce the same SHA-1 hash, proving a practical collision attack against SHA-1.
+Symmetric encryption is fast but requires a shared key. Asymmetric cryptography is slower but helps establish secure communication without a pre-shared secret.
 
-#### Key Takeaway
+Diffie-Hellman allows two parties to agree on a shared secret over a public connection.
 
-Hash functions can help detect changes to data, but an ordinary unkeyed hash does not provide confidentiality or authenticate the sender. Different hash security properties protect against different types of attacks, and they can fail independently.
+However, key agreement alone does not prove the identity of the other party. Without authentication, a Man-in-the-Middle (MitM) attack is possible.
 
-**Source:** Lecture 05 – Cryptography, Stephan Schiffel, Reykjavik University, 27 November 2026, slides 10–11 and 19–21.
+### 5. Certificates and Trust
 
-<h3><span>4. Secure Password Storage</span></h3><p><span>Servers should not store user passwords in plaintext. Instead, they should store the output of a password hashing function and compare it during login.</span></p><p><span>General-purpose hash functions such as SHA-256 are designed to be fast. This makes them unsuitable for password storage because an attacker who obtains a password database can test large numbers of password guesses offline.</span></p><h4><span>Password Hashing Algorithms</span></h4><ul><li><p><strong><span>Argon2id:</span></strong><span> A memory-hard password hashing algorithm recommended as the first choice.</span></p></li><li><p><strong><span>scrypt:</span></strong><span> A memory-hard alternative that makes password guessing computationally expensive.</span></p></li><li><p><strong><span>bcrypt:</span></strong><span> A well-established and widely supported password hashing algorithm.</span></p></li><li><p><strong><span>PBKDF2:</span></strong><span> Uses repeated iterations to increase the cost of password guessing.</span></p></li></ul><p><span>These algorithms use a configurable </span><strong><span>work factor</span></strong><span>, allowing the cost of password verification to increase over time.</span></p><h4><span>Salt, Pepper, and Nonce</span></h4>
-Term | Purpose | Secret?
--- | -- | --
-Salt | A unique random value stored with each user's password hash, reducing the effectiveness of precomputed attacks | No
-Pepper | An additional shared secret stored separately from the password database | Yes
-Nonce | A value used once in cryptographic operations, such as encryption or signing | No
+A digital certificate connects a public key to an identity.
 
-<h4><span>Example</span></h4><p><span>If two users choose the same password, using different salts produces different password hashes. An attacker cannot efficiently use one precomputed table against all users.</span></p><p><span>However, </span><strong><span>salting does not prevent password guessing</span></strong><span>. The password hashing algorithm must also make each guess expensive.</span></p><h4><span>Key Takeaway</span></h4><p><span>Secure password storage requires a dedicated password hashing function, a unique salt for each user, and an appropriate work factor. A pepper can provide additional protection if it is stored separately from the password database.</span></p><p><em><span>Source: T-401-ICYB, Lecture 5 – Cryptography, slides 23–30.</span></em></p>
+Browsers verify certificates through a chain of trust:
 
-### 5. Random Number Generation
+**Root CA → Intermediate CA → Website Certificate**
 
-Random numbers are important in cryptography because they are used to create private keys, shared keys, salts, and nonces. If these values are predictable, attackers may be able to guess them and break the security of a system.
+The eMudhra incident (2026) showed how weak CA private keys can affect many users.
 
-#### PRNG and CSPRNG
+Certificate Transparency provides public logs to help monitor certificate issuance.
 
-- **PRNG (Pseudo-Random Number Generator):** Produces numbers that look random, but knowing its internal state can make future outputs predictable.
-- **CSPRNG (Cryptographically Secure PRNG):** Designed to produce unpredictable random numbers suitable for cryptographic use.
+**Main takeaway:** Secure cryptography depends not only on strong algorithms but also on correct implementation, random number generation, and key management.
 
-Operating systems collect randomness from events such as interrupt timings, keyboard activity, and disk latency. On Linux, programs can obtain secure random values through `/dev/urandom` or `getrandom()`.
+*Source: T-401-ICYB, Lecture 05 – Cryptography, Stephan Schiffel, 2026.*
 
-#### Real-World Examples
-
-**Debian OpenSSL Bug (2008):** A software patch reduced the randomness used by OpenSSL to generate keys. This made the number of possible keys small enough for attackers to guess. Keys created on affected systems had to be replaced.
-
-**PlayStation 3 (2010):** Sony used a constant nonce when creating digital signatures. Reusing the same nonce allowed attackers to recover the private signing key.
-
-#### Key Takeaway
-
-Cryptographic security depends on unpredictable random values. Even if an encryption or signing algorithm is mathematically secure, weak random number generation can make its keys vulnerable.
-
-*Source: T-401-ICYB, Lecture 5 – Cryptography, slides 31–38.*
-
-<h3><span>6. Symmetric and Asymmetric Encryption</span></h3><p><span>Symmetric and asymmetric encryption have different strengths and weaknesses. In practice, they are often used together to establish secure communication.</span></p><h4><span>Symmetric vs. Asymmetric Encryption</span></h4>
-Type | How it works | Main advantage | Main limitation
--- | -- | -- | --
-Symmetric encryption | Both sides use the same shared key | Fast and suitable for encrypting data | Both sides need to share a secret key first
-Asymmetric encryption | Uses a public key and a private key | Does not require a pre-shared secret | Slower and suitable for smaller inputs
-
-<p><span>The main idea is to use asymmetric cryptography to establish a shared secret and then use symmetric encryption to protect the actual data.</span></p><h4><span>Diffie-Hellman Key Exchange</span></h4><p><span>Diffie-Hellman allows two people to agree on a shared secret over a public connection.</span></p><p><span>Each person combines their own private value with the other person's public value. This allows both sides to calculate the same shared secret without directly sending that secret over the network.</span></p><p><span>Similar ideas are used in TLS 1.3, SSH, end-to-end messaging applications such as Signal and WhatsApp, and WPA3.</span></p><h4><span>Man-in-the-Middle Attack (MitM)</span></h4><p><span>Key agreement alone does not prove who is on the other side of a connection.</span></p><p><span>For example, Alice may think she has established a secure connection with Bob, while an attacker named Eve has created separate encrypted connections with both Alice and Bob.</span></p><p><span>Both connections can be encrypted, but Eve may still be able to read and change the messages passing between them.</span></p><h4><span>Key Takeaway</span></h4><p><span>Symmetric encryption is fast, while asymmetric cryptography helps establish shared secrets without a pre-existing shared key. However, encryption and key agreement alone do not prove the identity of the other person. Authentication is also necessary.</span></p><p><em><span>Source: T-401-ICYB, Lecture 5 – Cryptography, slides 39–43.</span></em></p>
-
-### 7. Certificates and Trust
-
-A digital certificate connects a public key to a name or identity. It is a signed statement issued by a Certificate Authority (CA).
-
-Certificates are used in HTTPS, TLS, smart cards, and Secure Boot. A common certificate format is **X.509**.
-
-#### Certificate Chain of Trust
-
-Browsers use a chain of certificates to decide whether a website's certificate can be trusted.
-
-- **Leaf Certificate:** The certificate used by a website.
-- **Intermediate Certificate:** A certificate issued by another CA that can sign website certificates.
-- **Root Certificate:** A trusted certificate already included in the operating system or browser's trust store.
-
-The browser trusts the website certificate because an intermediate CA signed it. It trusts the intermediate CA because a root CA signed it.
-
-The root is trusted because it is already installed on the user's device. This trust list is usually chosen by the operating system or browser vendor, not by the user.
-
-#### Real-World Example: eMudhra (2026)
-
-In October 2026, eight intermediate CA certificates from eMudhra were affected by weak private keys.
-
-Because these intermediate certificates were connected to trusted root certificates, the problem could affect users worldwide.
-
-This example shows that a mistake made by one Certificate Authority can affect people who have never directly chosen to trust that company.
-
-#### Certificate Transparency
-
-Certificate Transparency (CT) is a system where issued certificates are recorded in public, append-only logs.
-
-These logs make it easier to monitor certificate issuance and detect suspicious certificates.
-
-According to the lecture, no fraudulent certificates were found in the Certificate Transparency logs during the eMudhra incident.
-
-#### Key Takeaway
-
-A certificate helps connect a public key to an identity, but trust depends on the entire certificate chain. Browsers and operating systems decide which root authorities to trust, so a problem with one CA can affect many users.
-
-*Source: T-401-ICYB, Lecture 5 – Cryptography, slides 44–48.*
-
-### 8. Key Lifecycle
-
-Cryptographic keys need to be generated, stored, shared, and sometimes replaced. A secure key is not only about how it is created, but also how it is managed throughout its lifetime.
-
-#### SSH Keys
-
-In Lab 2, we generated an SSH key pair using:
-
-`ssh-keygen -t ed25519`
-
-This creates two files:
-
-- **id_ed25519.pub:** The public key, which can be shared with other people or servers.
-- **id_ed25519:** The private key, which must be kept secret.
-
-The public key allows a server to recognise a user, while the private key is used to prove that the user owns the corresponding key.
-
-#### How Does a Server Trust Your Key?
-
-In our university labs, SSH keys are connected to our university accounts through Canvas.
-
-The process works as follows:
-
-1. We log in using our Reykjavik University credentials.
-2. Canvas verifies our identity and stores our public key.
-3. The lab server retrieves the public key and adds it to `~/.ssh/authorized_keys`.
-4. The server then accepts authentication using the corresponding private key.
-
-This shows that trust does not always depend on digital certificates. In this example, the server trusts our public key because it trusts the authentication process used by Canvas.
-
-#### What Happens If a Key Is Leaked?
-
-If a private key is exposed, we should consider:
-
-- Where is the key stored, and who can access it?
-- How can the key be replaced?
-- Which servers or systems still trust the old key?
-- How long will it take to remove all copies and update the systems that depend on it?
-
-The eMudhra incident discussed in the lecture is an example of why replacing compromised keys and certificates can be difficult.
-
-#### Key Takeaway
-
-Creating a secure key is only the beginning. Keys must also be protected, managed, and replaced when necessary. If a private key is leaked, simply creating a new key is not enough. Systems that trust the old key must also be updated.
-
-*Source: T-401-ICYB, Lecture 5 – Cryptography, slides 49–52.*
-
-<h3><span>9. Summary</span></h3><p><span>Cryptography provides different tools for protecting information. It is important to choose the right tool for each security problem.</span></p><h4><span>Choosing the Right Cryptographic Tool</span></h4>
-What you want to do | What to use
--- | --
-Detect accidental changes to data | Hash function
-Store passwords securely | Argon2id
-Keep data secret during transmission | Symmetric encryption with AEAD
-Prove a message is genuine to someone who shares your key | MAC (HMAC)
-Prove a message is genuine to anyone | Digital signature
-Agree on a shared key with someone you have not met | Key agreement with certificates
-
-<h4><span>Important Security Practices</span></h4><ul><li><p><strong><span>Do not create your own cryptographic algorithms.</span></strong><span> Use trusted implementations and their recommended defaults.</span></p></li><li><p><strong><span>Keep private keys secret.</span></strong><span> Never store them in public repositories or logs.</span></p></li><li><p><strong><span>Use secure random values.</span></strong><span> Generate keys and nonces using the operating system.</span></p></li><li><p><strong><span>Replace compromised keys.</span></strong><span> Keys that are leaked or easy to guess should not continue to be used.</span></p></li><li><p><strong><span>Renew certificates before they expire.</span></strong></p></li><li><p><strong><span>Use salts when storing passwords.</span></strong><span> Increase the password hashing work factor over time.</span></p></li><li><p><strong><span>Use authenticated encryption (AEAD).</span></strong><span> Encryption alone may not protect data from being modified.</span></p></li></ul><h4><span>Key Takeaway</span></h4><p><span>Cryptographic algorithms are not always the weakest part of a security system. Problems often come from weak keys, poor key management, incorrect configurations, or using the wrong cryptographic tool.</span></p><p><em><span>Source: T-401-ICYB, Lecture 5 – Cryptography, slides 53–55.</span></em></p>
+---
 
 ## Further Studies / Q&A
 
-### Q1. How could a Certificate Authority detect a very weak private key?
+**Q1. Why is secure randomness important?**
 
-A Certificate Authority (CA) could check whether a private key was generated using a secure random number generator and whether it has enough randomness.
+Weak random numbers can make private keys predictable, even when the cryptographic algorithm itself is secure.
 
-In the eMudhra case, some private keys were extremely small and easy to guess. They still worked correctly for signing, so normal functional tests did not detect the problem.
+**Q2. What is Forward Secrecy?**
 
-This shows that checking whether a key works is not enough. The key generation process also needs to be checked.
+Forward Secrecy protects earlier encrypted sessions if a server's long-term private key is compromised later, provided suitable ephemeral key exchange is used.
 
-**Sources:**
-- Lecture 05 – Cryptography, slides 5 and 38.
-- [[NIST SP 800-90B – Recommendation for the Entropy Sources Used for Random Bit Generation](https://csrc.nist.gov/pubs/sp/800/90/b/final)](https://csrc.nist.gov/pubs/sp/800/90/b/final)
+*Further reading: [[RFC 8446 – TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446.html)](https://www.rfc-editor.org/rfc/rfc8446.html).*
 
-### Q2. What is Forward Secrecy, and why is it important?
+## Terminology
 
-Forward Secrecy protects past encrypted communications even if a server's long-term private key is stolen later.
+- **Hash:** A fixed-size value calculated from data.
+- **HMAC:** Verifies message integrity and authenticity using a shared secret.
+- **Salt:** A unique random value used in password hashing.
+- **CSPRNG:** A secure random number generator.
+- **Nonce:** A value intended to be used once.
+- **Diffie-Hellman:** A method for agreeing on a shared secret.
+- **Certificate Authority:** An organisation that issues digital certificates.
+- **Forward Secrecy:** Protects past sessions against later long-term key compromise.
 
-For example, an attacker might record encrypted HTTPS traffic today and steal the server's private key next year.
+## Tools and Commands
 
-When temporary session keys are created using an ephemeral key exchange, such as Diffie-Hellman, stealing the long-term private key later should not reveal the old session keys.
+**SSH key generation (Linux, macOS, Windows):**
 
-This is important because it reduces the damage caused by a future private key leak.
+```bash
+ssh-keygen -t ed25519
+```
 
-**Sources:**
-- Lecture 05 – Cryptography, slides 41–43 and 57.
-- [[RFC 8446 – TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446.html)](https://www.rfc-editor.org/rfc/rfc8446.html)
+Generates an SSH public/private key pair.
 
+**Secure random bytes (Linux):**
 
-| Term | Definition | Context / Example | Related Concepts |
-|---|---|---|---|
-| Hash Function | Converts data into a fixed-size hash value. | Detecting changes to a file. | Integrity |
-| Collision Resistance | Makes finding two inputs with the same hash difficult. | SHA-1 collision in SHAttered. | Hash |
-| Symmetric Encryption | Uses the same key to encrypt and decrypt data. | Protecting messages with a shared key. | Confidentiality |
-| Asymmetric Encryption | Uses a public and private key pair. | Encrypting data using a public key. | Public Key |
-| HMAC | Uses a shared secret to check message integrity and authenticity. | Verifying a received message. | MAC |
-| Digital Signature | Uses a private key to sign and a public key to verify. | Signing software updates. | Authentication |
-| Salt | A unique random value used in password hashing. | Different hashes for the same password. | Argon2id |
-| Pepper | A secret stored separately from password hashes. | Stored in a secure vault. | Password Hashing |
-| CSPRNG | Generates unpredictable random values for cryptography. | Creating private keys. | Randomness |
-| Diffie-Hellman | Allows two parties to agree on a shared secret. | Establishing a shared key over a network. | Key Exchange |
-| Digital Certificate | Connects a public key to a name through a signed statement. | HTTPS website certificate. | CA |
-| Forward Secrecy | Protects past sessions if a long-term key is stolen later. | Protecting earlier TLS traffic. | Key Exchange |
+```bash
+head -c 16 /dev/urandom
+```
 
-*Source: T-401-ICYB, Lecture 05 – Cryptography.*
+Reads 16 random bytes from the operating system.
 
-<h2><span>Tools and Commands</span></h2>
-Tool / Command | Purpose | Usage Example | OS
--- | -- | -- | --
-ssh-keygen | Generate an SSH public/private key pair. | ssh-keygen -t ed25519 | Linux, macOS, Windows
-/dev/urandom | Provide secure random values from the operating system. | head -c 16 /dev/urandom | Linux, macOS
-getrandom() | Obtain secure random bytes from the operating system. | getrandom() (system call) | Linux
-
-<p><strong><span>Documentation:</span></strong></p><ul><li><p><a href="https://man.openbsd.org/ssh-keygen"><span>OpenSSH – ssh-keygen</span></a></p></li><li><p><a href="https://man7.org/linux/man-pages/man2/getrandom.2.html"><span>Linux – getrandom</span></a></p></li></ul><p><em><span>Source: Lecture 05 – Cryptography, slides 34 and 50.</span></em></p>## Tools and Commands
-
-| Tool / Command | Purpose | Usage Example | OS |
-|---|---|---|---|
-| `ssh-keygen` | Generate an SSH public/private key pair. | `ssh-keygen -t ed25519` | Linux, macOS, Windows |
-| `/dev/urandom` | Provide secure random values from the operating system. | `head -c 16 /dev/urandom` | Linux, macOS |
-| `getrandom()` | Obtain secure random bytes from the operating system. | `getrandom()` (system call) | Linux |
-
-**Documentation:**
-- [[OpenSSH – ssh-keygen](https://man.openbsd.org/ssh-keygen)](https://man.openbsd.org/ssh-keygen)
-- [[Linux – getrandom](https://man7.org/linux/man-pages/man2/getrandom.2.html)](https://man7.org/linux/man-pages/man2/getrandom.2.html)
-
-*Source: Lecture 05 – Cryptography, slides 34 and 50.*
+Documentation: [[OpenSSH](https://man.openbsd.org/ssh-keygen)](https://man.openbsd.org/ssh-keygen)
 
 ## Online Resources
 
-### 1. OWASP Password Storage Cheat Sheet
-- **URL:** https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
-- **Description:** Explains how to store passwords securely using algorithms such as Argon2id.
-- **Relevance:** Related to password hashing, salts, and work factors.
-- **Tags:** Password Security, Argon2id, Salt
+**OWASP Password Storage Cheat Sheet**  
+https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
 
-### 2. Debian OpenSSL Vulnerability (CVE-2008-0166)
-- **URL:** https://security-tracker.debian.org/tracker/CVE-2008-0166
-- **Description:** Describes a security problem that caused weak cryptographic keys.
-- **Relevance:** Shows why secure random number generation is important.
-- **Tags:** OpenSSL, Randomness, Private Keys
+Explains password hashing, salts, and Argon2id.  
+*Tags: Password Security, Argon2id*
 
-### 3. Certificate Transparency – RFC 9162
-- **URL:** https://www.rfc-editor.org/rfc/rfc9162
-- **Description:** Explains how public logs can help monitor digital certificates.
-- **Relevance:** Related to Certificate Authorities and certificate trust.
-- **Tags:** Certificates, CA, Certificate Transparency
+**Debian OpenSSL Vulnerability (CVE-2008-0166)**  
+https://security-tracker.debian.org/tracker/CVE-2008-0166
+
+Explains how weak randomness affected cryptographic keys.  
+*Tags: OpenSSL, Randomness*
