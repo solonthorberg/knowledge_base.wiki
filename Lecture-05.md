@@ -186,3 +186,32 @@ Prove a message is genuine to anyone | Digital signature
 Agree on a shared key with someone you have not met | Key agreement with certificates
 
 <h4><span>Important Security Practices</span></h4><ul><li><p><strong><span>Do not create your own cryptographic algorithms.</span></strong><span> Use trusted implementations and their recommended defaults.</span></p></li><li><p><strong><span>Keep private keys secret.</span></strong><span> Never store them in public repositories or logs.</span></p></li><li><p><strong><span>Use secure random values.</span></strong><span> Generate keys and nonces using the operating system.</span></p></li><li><p><strong><span>Replace compromised keys.</span></strong><span> Keys that are leaked or easy to guess should not continue to be used.</span></p></li><li><p><strong><span>Renew certificates before they expire.</span></strong></p></li><li><p><strong><span>Use salts when storing passwords.</span></strong><span> Increase the password hashing work factor over time.</span></p></li><li><p><strong><span>Use authenticated encryption (AEAD).</span></strong><span> Encryption alone may not protect data from being modified.</span></p></li></ul><h4><span>Key Takeaway</span></h4><p><span>Cryptographic algorithms are not always the weakest part of a security system. Problems often come from weak keys, poor key management, incorrect configurations, or using the wrong cryptographic tool.</span></p><p><em><span>Source: T-401-ICYB, Lecture 5 – Cryptography, slides 53–55.</span></em></p>
+
+## Further Studies / Q&A
+
+### Q1. How could a Certificate Authority detect a very weak private key?
+
+A Certificate Authority (CA) could check whether a private key was generated using a secure random number generator and whether it has enough randomness.
+
+In the eMudhra case, some private keys were extremely small and easy to guess. They still worked correctly for signing, so normal functional tests did not detect the problem.
+
+This shows that checking whether a key works is not enough. The key generation process also needs to be checked.
+
+**Sources:**
+- Lecture 05 – Cryptography, slides 5 and 38.
+- [[NIST SP 800-90B – Recommendation for the Entropy Sources Used for Random Bit Generation](https://csrc.nist.gov/pubs/sp/800/90/b/final)](https://csrc.nist.gov/pubs/sp/800/90/b/final)
+
+### Q2. What is Forward Secrecy, and why is it important?
+
+Forward Secrecy protects past encrypted communications even if a server's long-term private key is stolen later.
+
+For example, an attacker might record encrypted HTTPS traffic today and steal the server's private key next year.
+
+When temporary session keys are created using an ephemeral key exchange, such as Diffie-Hellman, stealing the long-term private key later should not reveal the old session keys.
+
+This is important because it reduces the damage caused by a future private key leak.
+
+**Sources:**
+- Lecture 05 – Cryptography, slides 41–43 and 57.
+- [[RFC 8446 – TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446.html)](https://www.rfc-editor.org/rfc/rfc8446.html)
+
