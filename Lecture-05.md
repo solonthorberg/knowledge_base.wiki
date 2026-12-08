@@ -215,34 +215,61 @@ This is important because it reduces the damage caused by a future private key l
 - Lecture 05 – Cryptography, slides 41–43 and 57.
 - [[RFC 8446 – TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446.html)](https://www.rfc-editor.org/rfc/rfc8446.html)
 
-<h2><span>Terminology</span></h2>
-Term | Definition | Context / Example | Related Concepts
--- | -- | -- | --
-Cryptography | The use of mathematical techniques to protect information. | Encryption protects messages from being read by others. | Encryption, Integrity
-Hash Function | A function that converts data into a fixed-size hash value. | A file hash can help detect changes to the file. | Integrity, SHA-256
-Preimage Resistance | It should be difficult to find an input from its hash value. | An attacker tries to find a password matching a stolen hash. | Hash Function
-Second-Preimage Resistance | It should be difficult to find another input with the same hash as a given input. | An attacker tries to replace an existing signed document. | Hash Function, Digital Signature
-Collision Resistance | It should be difficult to find two different inputs with the same hash. | The SHAttered attack demonstrated a SHA-1 collision. | SHA-1, MD5
-Symmetric Encryption | Encryption that uses the same shared key for encryption and decryption. | Two people use a shared key to protect messages. | Confidentiality, AEAD
-Asymmetric Encryption | Encryption that uses a public key and a private key. | Alice encrypts a message using Bob's public key. | Public Key, Private Key
-MAC / HMAC | A method that uses a shared secret to verify message integrity and authenticity. | Bob checks whether a message came from someone who knows their shared secret. | Integrity, Authentication
-Digital Signature | A method that uses a private key to sign data and a public key to verify it. | A software publisher signs an update. | Public Key, Authenticity
-AEAD | Authenticated encryption that protects both confidentiality and integrity. | Used to protect data during secure communication. | Symmetric Encryption
-Salt | A unique random value added during password hashing. | Two users with the same password can have different stored hashes. | Argon2id, Password Hashing
-Pepper | A secret value used in password hashing and stored separately from the database. | A server keeps its pepper in a secure vault. | Salt, Password Hashing
-Nonce | A value intended to be used only once in a specific cryptographic operation. | Reusing a signing nonce caused problems with the PlayStation 3. | Randomness, Digital Signature
-Work Factor | A setting that controls how expensive password hashing is. | Increasing the work factor makes password guessing slower. | Argon2id, bcrypt
-CSPRNG | A random number generator designed to produce unpredictable values for cryptography. | Used to generate secure private keys. | PRNG, Randomness
-Diffie-Hellman | A method that allows two parties to agree on a shared secret over a public connection. | Alice and Bob establish a shared key without sending the secret directly. | Key Exchange, Symmetric Encryption
-Man-in-the-Middle (MitM) | An attack where someone secretly intercepts communication between two parties. | Eve creates separate connections with Alice and Bob. | Authentication, Key Exchange
-Certificate Authority (CA) | An organisation that issues and signs digital certificates. | A CA signs a website certificate. | Digital Certificate, Trust
-Digital Certificate | A signed statement connecting a public key to an identity. | An HTTPS certificate connects a public key to a website name. | CA, X.509
-Root Certificate | A certificate already trusted by an operating system or browser. | A browser uses a trusted root to validate a certificate chain. | Trust Store, CA
-Intermediate Certificate | A certificate used by a CA to sign other certificates. | An intermediate CA signs a website certificate. | Root Certificate, Leaf Certificate
-Certificate Transparency | A system that records issued certificates in public logs. | Public logs help detect suspicious certificate issuance. | CA, Digital Certificate
-Private Key | A secret key that must be protected from other people. | The SSH file id_ed25519 contains a private key. | Public Key, SSH
-Public Key | A key that can be shared and used for encryption or signature verification. | The SSH file id_ed25519.pub can be uploaded to a server. | Private Key, Digital Signature
-Key Rotation | Replacing a cryptographic key and updating systems that use it. | A leaked SSH key must be replaced and removed from trusted servers. | Private Key, Key Lifecycle
-Forward Secrecy | Protection that prevents a later compromise of a long-term key from exposing earlier sessions. | Old TLS traffic remains protected when ephemeral session keys are used correctly. | Diffie-Hellman, TLS
 
-<p><strong><span>Source:</span></strong><span> T-401-ICYB, Lecture 05 – Cryptography, Stephan Schiffel, Reykjavik University, 27 November 2026.</span></p>
+| Term | Definition | Context / Example | Related Concepts |
+|---|---|---|---|
+| Hash Function | Converts data into a fixed-size hash value. | Detecting changes to a file. | Integrity |
+| Collision Resistance | Makes finding two inputs with the same hash difficult. | SHA-1 collision in SHAttered. | Hash |
+| Symmetric Encryption | Uses the same key to encrypt and decrypt data. | Protecting messages with a shared key. | Confidentiality |
+| Asymmetric Encryption | Uses a public and private key pair. | Encrypting data using a public key. | Public Key |
+| HMAC | Uses a shared secret to check message integrity and authenticity. | Verifying a received message. | MAC |
+| Digital Signature | Uses a private key to sign and a public key to verify. | Signing software updates. | Authentication |
+| Salt | A unique random value used in password hashing. | Different hashes for the same password. | Argon2id |
+| Pepper | A secret stored separately from password hashes. | Stored in a secure vault. | Password Hashing |
+| CSPRNG | Generates unpredictable random values for cryptography. | Creating private keys. | Randomness |
+| Diffie-Hellman | Allows two parties to agree on a shared secret. | Establishing a shared key over a network. | Key Exchange |
+| Digital Certificate | Connects a public key to a name through a signed statement. | HTTPS website certificate. | CA |
+| Forward Secrecy | Protects past sessions if a long-term key is stolen later. | Protecting earlier TLS traffic. | Key Exchange |
+
+*Source: T-401-ICYB, Lecture 05 – Cryptography.*
+
+<h2><span>Tools and Commands</span></h2>
+Tool / Command | Purpose | Usage Example | OS
+-- | -- | -- | --
+ssh-keygen | Generate an SSH public/private key pair. | ssh-keygen -t ed25519 | Linux, macOS, Windows
+/dev/urandom | Provide secure random values from the operating system. | head -c 16 /dev/urandom | Linux, macOS
+getrandom() | Obtain secure random bytes from the operating system. | getrandom() (system call) | Linux
+
+<p><strong><span>Documentation:</span></strong></p><ul><li><p><a href="https://man.openbsd.org/ssh-keygen"><span>OpenSSH – ssh-keygen</span></a></p></li><li><p><a href="https://man7.org/linux/man-pages/man2/getrandom.2.html"><span>Linux – getrandom</span></a></p></li></ul><p><em><span>Source: Lecture 05 – Cryptography, slides 34 and 50.</span></em></p>## Tools and Commands
+
+| Tool / Command | Purpose | Usage Example | OS |
+|---|---|---|---|
+| `ssh-keygen` | Generate an SSH public/private key pair. | `ssh-keygen -t ed25519` | Linux, macOS, Windows |
+| `/dev/urandom` | Provide secure random values from the operating system. | `head -c 16 /dev/urandom` | Linux, macOS |
+| `getrandom()` | Obtain secure random bytes from the operating system. | `getrandom()` (system call) | Linux |
+
+**Documentation:**
+- [[OpenSSH – ssh-keygen](https://man.openbsd.org/ssh-keygen)](https://man.openbsd.org/ssh-keygen)
+- [[Linux – getrandom](https://man7.org/linux/man-pages/man2/getrandom.2.html)](https://man7.org/linux/man-pages/man2/getrandom.2.html)
+
+*Source: Lecture 05 – Cryptography, slides 34 and 50.*
+
+## Online Resources
+
+### 1. OWASP Password Storage Cheat Sheet
+- **URL:** https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+- **Description:** Explains how to store passwords securely using algorithms such as Argon2id.
+- **Relevance:** Related to password hashing, salts, and work factors.
+- **Tags:** Password Security, Argon2id, Salt
+
+### 2. Debian OpenSSL Vulnerability (CVE-2008-0166)
+- **URL:** https://security-tracker.debian.org/tracker/CVE-2008-0166
+- **Description:** Describes a security problem that caused weak cryptographic keys.
+- **Relevance:** Shows why secure random number generation is important.
+- **Tags:** OpenSSL, Randomness, Private Keys
+
+### 3. Certificate Transparency – RFC 9162
+- **URL:** https://www.rfc-editor.org/rfc/rfc9162
+- **Description:** Explains how public logs can help monitor digital certificates.
+- **Relevance:** Related to Certificate Authorities and certificate trust.
+- **Tags:** Certificates, CA, Certificate Transparency
