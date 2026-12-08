@@ -6,3 +6,4 @@
 - Dagur Rökkvi Bergsson - dagurb25
 - Massimiliano Bolognini - massimiliano26
 - Iðunn María Gunnarsdóttir - idunng24
+- Jingjing Wang - jingjing25
