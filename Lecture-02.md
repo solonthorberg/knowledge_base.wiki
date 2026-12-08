@@ -1,5 +1,7 @@
 # Lecture 02
 
+-
+
 **What is virtualization?**
 Virtualization allows physical computer resources (CPU, RAM, disk, network) to be shared between multiple virtual environments.
 
