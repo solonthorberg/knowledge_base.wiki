@@ -63,7 +63,7 @@ Disadvantages:
 - Completely simulates the hardware and instruction set of a different system.
 - Guest instructions are translated on the fly to run on the host's native architecture.
 - Allows software designed for one type of hardware to run on entirely different hardware.
-Disadvantage:
+_Disadvantage:_
 - Very high performance overhead due to constant instruction translation.
 
 
