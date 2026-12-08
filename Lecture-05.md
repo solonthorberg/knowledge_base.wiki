@@ -215,3 +215,34 @@ This is important because it reduces the damage caused by a future private key l
 - Lecture 05 – Cryptography, slides 41–43 and 57.
 - [[RFC 8446 – TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446.html)](https://www.rfc-editor.org/rfc/rfc8446.html)
 
+<h2><span>Terminology</span></h2>
+Term | Definition | Context / Example | Related Concepts
+-- | -- | -- | --
+Cryptography | The use of mathematical techniques to protect information. | Encryption protects messages from being read by others. | Encryption, Integrity
+Hash Function | A function that converts data into a fixed-size hash value. | A file hash can help detect changes to the file. | Integrity, SHA-256
+Preimage Resistance | It should be difficult to find an input from its hash value. | An attacker tries to find a password matching a stolen hash. | Hash Function
+Second-Preimage Resistance | It should be difficult to find another input with the same hash as a given input. | An attacker tries to replace an existing signed document. | Hash Function, Digital Signature
+Collision Resistance | It should be difficult to find two different inputs with the same hash. | The SHAttered attack demonstrated a SHA-1 collision. | SHA-1, MD5
+Symmetric Encryption | Encryption that uses the same shared key for encryption and decryption. | Two people use a shared key to protect messages. | Confidentiality, AEAD
+Asymmetric Encryption | Encryption that uses a public key and a private key. | Alice encrypts a message using Bob's public key. | Public Key, Private Key
+MAC / HMAC | A method that uses a shared secret to verify message integrity and authenticity. | Bob checks whether a message came from someone who knows their shared secret. | Integrity, Authentication
+Digital Signature | A method that uses a private key to sign data and a public key to verify it. | A software publisher signs an update. | Public Key, Authenticity
+AEAD | Authenticated encryption that protects both confidentiality and integrity. | Used to protect data during secure communication. | Symmetric Encryption
+Salt | A unique random value added during password hashing. | Two users with the same password can have different stored hashes. | Argon2id, Password Hashing
+Pepper | A secret value used in password hashing and stored separately from the database. | A server keeps its pepper in a secure vault. | Salt, Password Hashing
+Nonce | A value intended to be used only once in a specific cryptographic operation. | Reusing a signing nonce caused problems with the PlayStation 3. | Randomness, Digital Signature
+Work Factor | A setting that controls how expensive password hashing is. | Increasing the work factor makes password guessing slower. | Argon2id, bcrypt
+CSPRNG | A random number generator designed to produce unpredictable values for cryptography. | Used to generate secure private keys. | PRNG, Randomness
+Diffie-Hellman | A method that allows two parties to agree on a shared secret over a public connection. | Alice and Bob establish a shared key without sending the secret directly. | Key Exchange, Symmetric Encryption
+Man-in-the-Middle (MitM) | An attack where someone secretly intercepts communication between two parties. | Eve creates separate connections with Alice and Bob. | Authentication, Key Exchange
+Certificate Authority (CA) | An organisation that issues and signs digital certificates. | A CA signs a website certificate. | Digital Certificate, Trust
+Digital Certificate | A signed statement connecting a public key to an identity. | An HTTPS certificate connects a public key to a website name. | CA, X.509
+Root Certificate | A certificate already trusted by an operating system or browser. | A browser uses a trusted root to validate a certificate chain. | Trust Store, CA
+Intermediate Certificate | A certificate used by a CA to sign other certificates. | An intermediate CA signs a website certificate. | Root Certificate, Leaf Certificate
+Certificate Transparency | A system that records issued certificates in public logs. | Public logs help detect suspicious certificate issuance. | CA, Digital Certificate
+Private Key | A secret key that must be protected from other people. | The SSH file id_ed25519 contains a private key. | Public Key, SSH
+Public Key | A key that can be shared and used for encryption or signature verification. | The SSH file id_ed25519.pub can be uploaded to a server. | Private Key, Digital Signature
+Key Rotation | Replacing a cryptographic key and updating systems that use it. | A leaked SSH key must be replaced and removed from trusted servers. | Private Key, Key Lifecycle
+Forward Secrecy | Protection that prevents a later compromise of a long-term key from exposing earlier sessions. | Old TLS traffic remains protected when ephemeral session keys are used correctly. | Diffie-Hellman, TLS
+
+<p><strong><span>Source:</span></strong><span> T-401-ICYB, Lecture 05 – Cryptography, Stephan Schiffel, Reykjavik University, 27 November 2026.</span></p>
