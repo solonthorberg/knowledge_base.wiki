@@ -1,4 +1,16 @@
-#<h2><span>Lecture 5 – Cryptography</span></h2><h3><span>1. Introduction</span></h3><p><span>Cryptography is used to protect information through mathematical techniques. Different cryptographic primitives serve different security purposes, including confidentiality, integrity, authenticity, and non-repudiation.</span></p><p><span>An important lesson from this lecture is that choosing the correct cryptographic primitive matters just as much as implementing it correctly.</span></p><h3><span>2. Cryptographic Primitives</span></h3>
+
+# Lecture 5 – Cryptography
+
+## Lecture Notes
+
+### 1. Introduction
+
+Cryptography is used to protect information through mathematical techniques. Different cryptographic primitives serve different security purposes, including confidentiality, integrity, authenticity, and non-repudiation.
+
+An important lesson from this lecture is that choosing the correct cryptographic primitive matters just as much as implementing it correctly.
+
+### 2. Cryptographic Primitives
+
 
 | Primitive | Main purpose | Important limitation |
 |---|---|---|
