@@ -7,3 +7,4 @@
 - Massimiliano Bolognini - massimiliano26
 - Iðunn María Gunnarsdóttir - idunng24
 - Jingjing Wang - jingjing25
+- Pedro Lopes - pedro24
