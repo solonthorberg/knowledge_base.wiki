@@ -142,5 +142,70 @@ Firewall: A security mechanism that controls network traffic according to securi
 Notes:
 The CIA model is simplified and doesnt cover authenticity, non repudiation, accountability and privay.
 
-CONTINUE TOMORROW IM AT PAGE 34/48
+## Design Principles 
+
+* Least Priviledge - give each user or process only the access it needs to, only for as long as it needs to
+
+* Fail-Safe defaults - deny access at dfault, only allow what is really required.
+
+* Defense in depth - use multiple layers of security, assuming any of them can fail.
+
+## Computer Security Threats
+
+* Unauthorized access
+* Unauthorised modification
+* Unauthorized disclosure (reveal)
+* Denial of authorized access
+* Forgery (creating fake information or documents)
+* Repudiation ( action/integrity can be disputed for example someone does an action then later denies it)
+* Spoofing ( pretending to be a real entity like for example attacker pretends to be a real bank)
+
+## Other forms of Attack 
+
+* Denial of Service - Interrupting a company's operation
+* Modify information - Changing school grades or medical records
+* Physical Destruction - Changing school grades or medical records
+* Infastructure Attack - Attacking infrastructure such as power station control systems
+* Ransomware - Encrypting a hard drive or files.
+* Masquerading as a victim - Credit card fraud or illegal darknet activities using another person's identity.
+* Adding files - Inserting malicious content
+* Corporate espionage - Stealing confidential business information
+* Information warfare - Using information to manipulate or harm an opponent.
+
+## Political Manipulation
+
+news article about a UK politician resigning following a scandal involving material found on an office computer
+
+## The bugged Embassy Case 
+
+In 1969, the US and Soviet Union agreed to build new embassy complexes. Soviet construction workers installed spying equipment inside the American embassy in Moscow. The building became unusable. Surveillance equipment could transmit written and verbal communications outside the building. The US spent $23 million on the building and more than twice that investigating the surveillance equipment.
+
+## Attack Surface Reduction or ASR
+
+it is a goal to reduce the potential for attacks which makes monitoring and defense easier.
+
+like : 
+* Eliminate Unused Assets
+* Network segmentation 
+* Principle of Least Priviledge
+* Endpoint and code hardening 
+* Security awareness training 
+
+## Pages 40-48 in lecture : Computer Security Evolution 
+
+it is about doing high quality programming, secure system design and testing for vulnerabilities
+
+* Bug bounties - money offered to people who report vulnerabilities
+* Zero-day vulnerabilities - 
+* market - based pricing - 
+
+----------------------------------------------------------------------------
+
+Further Studies 
+
+
+
+
+
+
 
