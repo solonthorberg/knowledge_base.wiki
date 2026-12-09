@@ -64,6 +64,23 @@ Not shells
 * find . -name "X" – find files by name.
 * grep -R "txt" – recursively search files by content.
 
+### More advanced Commands
+
+#### Pipes - The Glue of the Command Line
+A mechanism that connect the output of one program to the input of another.
+
+Example: cat notes.txt | wc -l
+This counts the lines in notes.txt
+
+#### Redirection: <, >, >>, 2>, tee
+Redirection sends a command's input or output to a file instead of the terminal.
+
+- `<`: reads input from a file. Example: `wc -l < notes.txt` counts the lines in `notes.txt`.
+- `>`: writes output to a file, overwriting it. Example: `ls -l > files.txt` saves the listing to `files.txt`.
+- `>>`: appends output to the end of a file. Example: `date >> log.txt` adds the current date to `log.txt`.
+- `2>`: redirects error messages (stderr). Example: `find / -name "X" 2> errors.txt` saves the permission errors to `errors.txt`.
+- `tee`: writes output to the screen and a file at once. Example: `ls -l | tee files.txt` shows the listing and saves it to `files.txt`. Add `-a` (`tee -a`) to append instead of overwrite.
+
 AT PAGE 10 OUT OF 50 
 REST UNFINISHED
 
@@ -72,6 +89,21 @@ REST UNFINISHED
 
 Further Studies 
 
+How can you prevent wildcard injection attacks,
+such as the one with rm * shown in the slides?
+
+You can prevent it with `rm -- *`, where the `--` stops any filename starting with `-` from being read as an option. It's also worth running `ls *` first to see what will be deleted.
+
+The ”Curl | Bash” Problem: Find a recent example
+of a supply-chain attack where a remote script was
+compromised. If you must install software this way,
+what specific steps should you take to verify the
+script’s integrity before running it?
+
+Principle of Least Privilege: Why is sudo safer
+than logging in as root directly? Research the
+concept of the ”Audit Trail” in system logs. How
+does sudo help track who did what?
 
 
 
