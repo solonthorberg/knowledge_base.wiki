@@ -24,7 +24,6 @@ Techniques include:
 **Data has grown at the same time**
 
 Sources include:
-
 - Computer logs, photographs, film, subtitles and sensor data.
 - The Icelandic parliament, whose sessions are recorded and transcribed, a source for local efforts to train Icelandic models.
 - Pirated books and papers (Sci-Hub, torrents), and purchased and scanned second-hand books.
