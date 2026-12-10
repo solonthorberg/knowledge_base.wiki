@@ -107,3 +107,59 @@ A lookup table is not intelligent, and neither is a natural language user interf
 ## Terminology
 
 ### AI and learning
+
+**Artificial intelligence (AI):** The broad field of systems that learn, reason, plan, perceive or act.
+
+**Machine learning:** Methods that learn patterns from data or experience.
+
+**Deep learning:** Machine learning using neural networks with many layers.
+
+**Reinforcement learning:** Learning by trial and error to maximise a reward.
+
+**Evolutionary and genetic algorithms:** Search methods that improve candidate solutions by selection, mutation and crossover.
+
+**Feedback learning:** Improving a system using feedback on its outputs.
+
+**Large language model (LLM):** A large neural network trained on text to predict and generate language.
+
+**Human in the loop (HITL):** People review, correct or approve what the system does.
+
+**Retrieval-augmented generation (RAG):** Fetching relevant documents and giving them to the model as context for its answer.
+
+### Training and data
+
+**Training data:** The examples a model learns from.
+
+**Data annotation:** People labelling or rating data for training or evaluation.
+
+**Supervised fine-tuning (SFT):** Further training a model on example inputs paired with desired outputs.
+
+**A/B testing:** Comparing two versions to see which performs or is preferred.
+
+**Token:** The unit of text a model processes, often part of a word.
+
+### Agents
+
+**Agent:** A system in which a LLM decides what happens next, often by calling tools.
+
+**Tool call:** A model's request to run something, such as a search or shell command.
+
+**Agent harness:** The software around the model that supplies prompts, tools, memory and the loop.
+
+**Coding agent:** An agent that reads, changes and tests code.
+
+**Heartbeat:** A scheduled wake-up where an agent checks for work.
+
+**Real-time program:** A program whose correctness depends on meeting timing deadlines.
+
+**MCP (Model Context Protocol):** An open standard for connecting models to tools and data.
+
+**The Bitter Lesson:** The idea that general methods using more computation eventually breat built-in human knowledge.
+
+### Security
+
+**Yara rule:** A pattern used to identify and classify malware.
+
+**XXE:** Abuse of an XML parser through external entities.
+
+**SSRF:** Tricking a server into making requests on the attacker's behalf.
