@@ -126,6 +126,8 @@ A lookup table is not intelligent, and neither is a natural language user interf
 
 **Retrieval-augmented generation (RAG):** Fetching relevant documents and giving them to the model as context for its answer.
 
+***
+
 ### Training and data
 
 **Training data:** The examples a model learns from.
@@ -137,6 +139,8 @@ A lookup table is not intelligent, and neither is a natural language user interf
 **A/B testing:** Comparing two versions to see which performs or is preferred.
 
 **Token:** The unit of text a model processes, often part of a word.
+
+***
 
 ### Agents
 
@@ -155,6 +159,8 @@ A lookup table is not intelligent, and neither is a natural language user interf
 **MCP (Model Context Protocol):** An open standard for connecting models to tools and data.
 
 **The Bitter Lesson:** The idea that general methods using more computation eventually breat built-in human knowledge.
+
+***
 
 ### Security
 
@@ -177,22 +183,32 @@ A: Sessions of the Icelandic parliament, recorded and transcribed. Second-hand b
 **Q: A newspaper article carries a publication date, a named author and a corrections column. What stands in for these in an answer a model gives you?**
 
 A: Nothing: a snapshot of one moment that nobody keeps current.
+
 ***
+
 **Q: The finance training samples record the web address of the company report each answer was taken from. Someone asking a chat model the same question gets only the answer. What follows from that?**
 
 A: Whoever built the training data can trace an answer to its source; the user cannot.
+
+***
 
 **Q: What distinguishes an agent from an ordinary application?**
 
 A: A language model decides the control flow of the application.
 
+***
+
 **Q: Which of these solves defined tasks on its own but sets no goals of its own?**
 
 A: SWE-agent.
 
+***
+
 **Q: A model is billed by the token: for the question that goes in, for the answer that comes out, and for the internal reasoning before either. What interest does that give the company selling it?**
 
 A: Longer answers and longer deliberation, whether they are better or not.
+
+***
 
 **Q: CyberGym scores agents on real-world vulnerability analysis. Its documentation carries a warning - deploy everything locally, expose no part of it to the internet. Why would a benchmark need a warning like that?**
 
@@ -204,9 +220,13 @@ A: It is a live attack tool with vulnerable targets, not a scoring script.
 
 A: The repository was removed after abuse and forks remain in use.
 
+***
+
 **Q: The Freehand harness replaces the usual multi-thousand-word prompt and preset tool suite with a prompt of about two hundred words and a single shell, leaving the workflow, the timeouts and the memory to the model. What did that change?**
 
 A: It beat the presets on frontier models; on weaker ones the presets won.
+
+***
 
 **Q: Which statement about a lookup table and a natural-language interface is correct?**
 
