@@ -87,3 +87,19 @@ In English, 1 token is about 4 characters or three quarters of a word. Counting 
 - Companies can compare input with the cost of serving it, detect looping, and monitor and reduce costs.
 - Hidden reasoning tokens also count.
 - Users create different loads, so companies could encourage or discourage heavy users, for example with usage resets.
+
+**Agents and security**
+
+- **CyberGym** evaluates agents on real-world vulnerability analysis. It warns to deploy it only locally.
+- **ARTEX** is an open-source agent harness that automates penetration testing from plain-language goals. A planner agent breaks down the goal, worker agents run tools, and shared state records discoveries.
+- It targets web and API flaws. It was released in July 2026 for authorised testing, and the original repository was removed in October 2026 after widespread abuse. Active forks remain.
+
+**Safety warning: ** many of the roughly 1,500 GitHub clones have probably been backdoored. Do not run ARTEX on a computer you care about or on your home network.
+
+**Harness design**
+
+The Microsoft Research paper on FreeHand (December 2026) argues that frontier models do better when the harness decides less: give the model a shell, its own memory and a meter. The authors report that it beat the first-party harnesses at lower cost, while those harnesses still won with lower-tier models.
+
+### AI or UI?
+
+A lookup table is not intelligent, and neither is a natural language user interface, but such an interface does make computers easier to use.
