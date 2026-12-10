@@ -66,4 +66,5 @@ An agent is a system where a large language model (LLM) decides the control flow
 1. Send the messages to the LLM.
 2. If the reply asks for tools, run them, add the results to the messages and repeat.
 3. Otherwise return the text.
+
 Tools, memory, planning and multiple agents are additions around this loop.
