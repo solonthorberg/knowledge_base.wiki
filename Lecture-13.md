@@ -172,10 +172,12 @@ A lookup table is not intelligent, and neither is a natural language user interf
 
 A: Sessions of the Icelandic parliament, recorded and transcribed. Second-hand books bought and scanned. A large collection of pirated books and papers.
 
+***
+
 **Q: A newspaper article carries a publication date, a named author and a corrections column. What stands in for these in an answer a model gives you?**
 
 A: Nothing: a snapshot of one moment that nobody keeps current.
-
+***
 **Q: The finance training samples record the web address of the company report each answer was taken from. Someone asking a chat model the same question gets only the answer. What follows from that?**
 
 A: Whoever built the training data can trace an answer to its source; the user cannot.
@@ -202,11 +204,9 @@ A: It is a live attack tool with vulnerable targets, not a scoring script.
 
 A: The repository was removed after abuse and forks remain in use.
 
-
 **Q: The Freehand harness replaces the usual multi-thousand-word prompt and preset tool suite with a prompt of about two hundred words and a single shell, leaving the workflow, the timeouts and the memory to the model. What did that change?**
 
 A: It beat the presets on frontier models; on weaker ones the presets won.
-
 
 **Q: Which statement about a lookup table and a natural-language interface is correct?**
 
