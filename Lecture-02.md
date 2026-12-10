@@ -73,7 +73,7 @@ Disadvantage:
 - Very high performance overhead due to constant instruction translation.
 
 
--
+
 
 
 
