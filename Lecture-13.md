@@ -196,13 +196,17 @@ A: Longer answers and longer deliberation, whether they are better or not.
 
 A: It is a live attack tool with vulnerable targets, not a scoring script.
 
+***
+
 **Q: ARTEX turned plain-language goals into penetration tests. What happened to it?**
 
 A: The repository was removed after abuse and forks remain in use.
 
+
 **Q: The Freehand harness replaces the usual multi-thousand-word prompt and preset tool suite with a prompt of about two hundred words and a single shell, leaving the workflow, the timeouts and the memory to the model. What did that change?**
 
 A: It beat the presets on frontier models; on weaker ones the presets won.
+
 
 **Q: Which statement about a lookup table and a natural-language interface is correct?**
 
