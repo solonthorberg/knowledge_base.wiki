@@ -103,3 +103,7 @@ The Microsoft Research paper on FreeHand (December 2026) argues that frontier mo
 ### AI or UI?
 
 A lookup table is not intelligent, and neither is a natural language user interface, but such an interface does make computers easier to use.
+
+## Terminology
+
+### AI and learning
