@@ -1,6 +1,8 @@
 # Lecture 6 OSINT & OPSEC
 
-## Open Source Intelligence (OSINT)
+## Lecture Notes
+
+### Open Source Intelligence (OSINT)
 
 The practice of collecting, analyzing and deciding on information that s publicly available and legally accessible.
 
@@ -14,7 +16,7 @@ OSINT encompasses:
 - Grey literature (technical reports, whitepapers, conference proceedings, metadata, GitHub commit history).
 - Mass media (news broadcasts, print media, radio).
 
-### Applications in Cybersecurity
+**Applications in Cybersecurity**
 
 Red Team: Penetration Testing
 - Gathering info before touching a server.
@@ -26,19 +28,19 @@ Blue Team: Defense
 - Tracking threat actors on dark web forums.
 - Scanning for accidental public code repository leaks.
 
-### Applications in Other Sectors
+**Applications in Other Sectors**
 
 - Law Enforcement & Intelligence (counter terrorism and tracking criminal networks without needing warrants for private data).
 - Business Intelligence (competitive analysis and supply chain verification).
 - Journalism (fact-checking and geolocation of events, verifying war zone footage using satelliite imagery and landmarks).
 
-### Malicious Applications (Black Hats)
+**Malicious Applications (Black Hats)**
 
 - Target Profiling (using LinkedIn to identify SysAdmins and their tech stack).
 - Social Engineering (spear-phising emails based on social media posts).
 - Doxing / doc dropping (aggregating disparate data points to reveal a user's identity and address in order to intimidate, harass or endanger).
 
-### Tools and Techniques
+**Tools and Techniques**
 
 - Using commands to filter results for specific data types.
 - Alternative search engines (different rankings and different vendor promises).
@@ -48,7 +50,7 @@ Blue Team: Defense
 - Metadata in Documents (e.g., author, software & version, creation & modification dates in PDFs).
 - Technology Stack Fingerprinting (response headers, HTML, Wappanalyzer, job ads).
 
-## Operational Security (OPSEC)
+### Operational Security (OPSEC)
 
 The process of protecting individual pieces of data that could be grouped together to give away critical information (like your identity or location).
 
@@ -56,19 +58,19 @@ The risk:
 - Every website logs your IP address, device type, and "Referrer".
 - Reciprocal Surveillance: if you investigate a sophisticated target, they read their server logs and seee who is looking and from where.
 
-### Protecting Hardware & Software
+**Protecting Hardware & Software**
 
 Isolating the research environment to protect the host machine from malware and trackers.
 - Virtual Machines (VMs).
 - Tails OS: an amnesic live system on a USB stick, all traffic through Tor.
 
-### Hiding Location & Identity
+**Hiding Location & Identity**
 
 - Location (VPN, Tor, a network that is not yours - keeps your address from target but not from the provider).
 - Fingerprinting (use a script blocker, and a browser that has never logged into your own accounts).
 - Identity (use a sock puppet, a fake persona with a photo that cannot be traced, e.g. AI generated).
 
-### Behavioral OPSEC (Human Factors)
+**Behavioral OPSEC (Human Factors)**
 
 Technology does not matter if human error occurs.
 - Avoid Cross-Contamination (never log into a personal account inside your investigation VM, one cookie can link your real identity to your sock puppet).
@@ -77,77 +79,79 @@ Technology does not matter if human error occurs.
 
 # Lecture 6 Computer Networks (part 1)
 
-## Network Equipment
+## Lecture Notes
+
+### Network Equipment
 
 - LAN switch: frames to the addressed port.
 - Router: between networks.
 - Home router: switch + AP + router + NAT + firewall.
 
-## Packet Switching
+### Packet Switching
 
 Data is delivered via packet switching. Packets may take any path, the receiver reassembles them.
 
-## Identity & Addressing
+### Identity & Addressing
 
-### Problem: How do we identify a device among billions?
+**Problem: How do we identify a device among billions?**
 
 - LAN: MAC address (physical, hardcoded on the NIC).
 - Internet: IP address (logical, routable across the internet).
 - Application: domain names (readable, and mapped to IP addresses by DNS).
 
-### Potential Attacks
+**Potential Attacks**
 
 - Spoofing: faking the source address in a packet.
 - Attacks on the mappings between addresses: ARP poisoning, DNS cache poinsoning, ...
 
-## Finding the Path
+### Finding the Path
 
-### Problem: How does a packet know which wire leads to the destination?
+**Problem: How does a packet know which wire leads to the destination?**
 
 - Layer 2 (LAN): the switch's MAC table, broadcast, default gateway.
 - Layer 3 (Internet): routers keep routing tables, next hop per destination, built by protocols such as BGP.
 
-### Potential Attacks
+**Potential Attacks**
 
 - Overloading the switch, until it falls back to broadcast.
 - Attacking the protocols that build the table, e.g. BGP hijacking.
 
-## Application Multiplexing
+### Application Multiplexing
 
-### Problem: Which application gets the data once it arrives?
+**Problem: Which application gets the data once it arrives?**
 
 - Ports: 0-1023 well known (HTTP 80, SSH 22), higher numbers ephemeral, one per client connection.
 - Socket: IP address + port = one connection.
 
-### Security Context: Attack Surface
+**Security Context: Attack Surface**
 
 Every open port is a potential entry point (port scanning - nmap).
 
-## Communication Language: What is a Protocol?
+### Communication Language: What is a Protocol?
 
 - Definition: the rules for the format, order and timing of the messages two entities exchange, and the bahavior expected of each.
 - Components: syntax (format), semantics (meaning), timing (speed, timeouts), expected behavior (what comes next).
 
-### Security Context:  Protocol vs. Reality
+**Security Context:  Protocol vs. Reality**
 
 Vulnerabilites arise when the implementation assumes that the other side follows the protocol.
 
-## Physical + (Data) Link Layer
+### Physical + (Data) Link Layer
 
-### Physical Layer Functions
+**Physical Layer Functions**
 
 - Transmitting and receiving bits over a physical medium.
 - Synchronization between sender and receiver clocks.
 - Encoding & signaling: how bits are represented (+5V vs 0V, light pulses, RF waves).
 
-### Physical Layer: Security Context
+**Physical Layer: Security Context**
 
 - Wiretapping: copper radiates, so it can be tapped without cutting the wire.
 - Jamming: denial of servce against the medium (common on wireless).
 - Rouge devices: anything plugged into a wall port is inside the firewall.
 - Rule #1: physical access beats every software control.
 
-### Link Layer Functions
+**Link Layer Functions**
 
 Node-to-Node delivery on the same network.
 - Framing: determining the start and end of packets in the bit stream.
@@ -156,7 +160,7 @@ Node-to-Node delivery on the same network.
 - Flow control: don't send faster than the receiver can handle.
 - Provide an interface to the Network Layer that is (somewhat) independent of type of physical link.
 
-### Link Layer Protocols
+**Link Layer Protocols**
 
 - Ethernet (802.3): wired LANs. Shared medium with collision detection (CSMA/CD), in practice point-to-point through switches.
 - Wi-Fi (802.11): shared medium, every packet broadcast to everyone in range, collision avoidance (CSMA/CA).
@@ -164,9 +168,9 @@ Node-to-Node delivery on the same network.
 - USB: host-controlled polling - a device speaks only when the host asks.
 - ARP: maps an IP address to a MAC address on the local link by asking everyone.
 
-## Layer 2 Vulnerabilities
+### Layer 2 Vulnerabilities
 
-### Wired Networks
+**Wired Networks**
 
 ARP Poisoning -> Man-in-the-Middle
 - Mechanism: unsolicited ARP replies - "I am the router", "I am the victim".
@@ -176,7 +180,7 @@ MAC Flooding
 - Mechanism: thousands of random fake MAC addresses per second.
 - Result: the table fills, the switch fails open and broadcasts everything to every port.
 
-### Bluetooth
+**Bluetooth**
 
 Each of these is an implementation bug, due to the design.
 - Economy of Mechanism: two stacks (Classic, LE) and dozens of profiles, so the attack surface is a pruduct of optional features.
@@ -184,26 +188,26 @@ Each of these is an implementation bug, due to the design.
 - Fal-Safe Defaults: security is negotiated, not required.
 - Least Privilege: trust is per device, not per capability (a paired speaker can claim to be a keyboard).
 
-### Rogue Access
+**Rogue Access**
 
 A rogue access point listens for client probe requests and answers them. Clients join it, and the attacker can then:
 - Capture packets: all unencrypted traffic.
 - Spoof DNS: resolve known websites to a fake login page.
 - Show a captive portal: "Login to Free Wi-Fi" to collect credentials.
 
-### Deauthentication
+**Deauthentication**
 
 Deauthentication/Jamming (Dos)
 - Mechanism: spoofed "deauth" management frames disconnect clients from the real access point.
 - Goal: disruption, or forcing a reconnect to capture the handshake for offline cracking.
 
-### Physical
+**Physical**
 
 Physical Interface Trust (e.g., BadUSB)
 - Mechanism: A USB flash drive masquerading as a Human Interface Device (keyboard).
 - Result: OS trusts keystrokes implicitly, allows instant script execution.
 
-## Defending Layer 2
+### Defending Layer 2
 
 - MAC flooding: port security (cap the MAC addresses a port may learn, so the table cannot be flushed)
 - ARP poisoning: dynamic ARP inspection, or static ARP entries on the hosts that matter.
