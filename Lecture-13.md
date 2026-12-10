@@ -60,7 +60,7 @@ AI is a crystallised intelligence of a particular moment.
 
 ### Eternal November: Coding Agents
 
-**What Is an Agent**
+**What an Agent Is**
 
 An agent is a system where a large language model (LLM) decides the control flow of an application. The core is a short loop:
 1. Send the messages to the LLM.
@@ -68,3 +68,22 @@ An agent is a system where a large language model (LLM) decides the control flow
 3. Otherwise return the text.
 
 Tools, memory, planning and multiple agents are additions around this loop.
+
+**Taxonomy of agents by autonomy level**
+
+| Level | Behaviour | Examples |
+|:--- | :--- | :--- |
+| L1 Chatbot | Answers questions, no tools | Basic ChatGPT |
+| L2 Tool user | Calls tools when asked | Claude with search |
+| L3 Task solver | Solves defined tasks on its own | SWE-agent, Aider |
+| L4 Autonomous | Sets own goals, acts proactively | OpenClaw heartbeat, Hermes |
+| L5 Self-improving | Improves its own capabilities over time | Hermes self-evolution |
+
+**Tokens**
+
+In English, 1 token is about 4 characters or three quarters of a word. Counting tokens is a crude way to measure load.
+
+- Customers can be charged by usage.
+- Companies can compare input with the cost of serving it, detect looping, and monitor and reduce costs.
+- Hidden reasoning tokens also count.
+- Users create different loads, so companies could encourage or discourage heavy users, for example with usage resets.
