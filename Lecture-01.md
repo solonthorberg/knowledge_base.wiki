@@ -1,6 +1,6 @@
 # Introduction
 
-## Pages 16-18 in lecture : Attack Surface 
+## Attack Surface 
 
 Attack surface is all the potential vulnerabilities in a system that an attacker could exploit to interfere with the system (all possible ways attacker could attack a system)
 
@@ -26,7 +26,7 @@ Attack surface is all the potential vulnerabilities in a system that an attacker
 * insider threats
 * third party vendors
 
-## Pages 19-28 in lecture : History of Attacks
+## History of Attacks
 
 ## Creeper (1971)
 * Developed by Bob Thomas at BBN Technologies.
@@ -100,7 +100,7 @@ Detection methods
 * Signature-based detection : recognises malware using previous identified patterns
 * Behaviour-based detection : identifies sus behaviour and detects new and perviously unknown malware.
 
-## Pages 29-39 in lecture : Cyber Defence
+## Cyber Defence
 
 What is Cyber defence? it is acting in anticipation to oppose an attack through cyber and cognitive domains.
 
@@ -189,13 +189,9 @@ like :
 * Endpoint and code hardening 
 * Security awareness training 
 
-## Pages 40-48 in lecture : Computer Security Evolution 
+## Computer Security Evolution 
 
 it is about doing high quality programming, secure system design and testing for vulnerabilities
-
-* Bug bounties - money offered to people who report vulnerabilities
-* Zero-day vulnerabilities - 
-* market - based pricing - 
 
 ----------------------------------------------------------------------------
 
