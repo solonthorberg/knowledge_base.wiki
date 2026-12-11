@@ -26,8 +26,6 @@ Attack surface is all the potential vulnerabilities in a system that an attacker
 * insider threats
 * third party vendors
 
-Note: Attacker doesn't need to hack a software, they can exploit people and other things to be an attacker.
-
 ## Pages 19-28 in lecture : History of Attacks
 
 ## Creeper (1971)
