@@ -197,10 +197,9 @@ it is about doing high quality programming, secure system design and testing for
 
 Further Studies 
 
-X
-X
-X
-
+## WannaCry
+WannaCry was a ransomware worm attack developed by North Korea according to the US and UK and utilized unpatched Microsoft Windows versions. The attack involved encrypting user data on their system. The attack demanded paying them in crypto for getting access to their files again. Once on one machine, WannaCry scanned the local network and Internet for other computers with port 445 (SMB) open. It used EternalBlue, an exploit for a remote code execution bug in Microsoft SMBv1 file-sharing protocol, to run itself on those machines with no user action. Each new victim then repeated the scan, so it spread fast through unpatched networks.
+https://en.wikipedia.org/wiki/WannaCry_ransomware_attack
 
 
 
