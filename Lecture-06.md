@@ -81,35 +81,68 @@ Technology does not matter if human error occurs.
 
 **OSINT (Open Source Intelligence):** Gathering and analysing information that's public and legal to access.
 
+  - Example: Looking up Whois/domain history, DNS records, and subdomains to see who owns a website and spot lookalike phishing domains.
+
 **Reconnaissance:** Collecting information before an attack or test.
+
+  - E.g. External Attack Surface Mapping: Used by red hats to map external assets and spot weaknesses before attackers.
 
 **Target profiling:** Researching a target's people and technology.
 
+  - The publicly available information about the individual or organization is gathered and correlated to build a picture of the target.
+    - Focus areas for organizations: Domains, subdomains, exposed tech stack, leadership, key staff, public filings, job postings and physical footprint.
+
 **Doxing:** Exposing someone's identity or address to harm them.
+
+  - The difference between a background check and doxing: the intent behing it.
+    - Doxing involves publicly sharing someone's private or personally identifiable information online without their consent, usually to harass, intimidate, shame, or put them at risk.
+  - Related terms and concepts:
+    - Doxxing, Dropping dox / dropping docs / doc dropping
+    - Deanonymizing / outing
+    - Cyberstalking / online harassment
 
 **Google dorking:** Searching with special operators.
 
-**Whois:** Shows who registered a domain, and when.
+  - Using advanced search operators on Google to find specific, hard-to-spot, or unintentionally exposed public information.
+  - Examples:
+    - `site:` - Limits results to one domain or top-level domain (e.g., `site:example.com` or `site:.gov`.
+    - `filetype:` or `ext:` - Filters by file format like `pdf`, `xls`, `csv`, `log`, or `sql`.
+    - `intitle:` - Looks for a word or phrase inside the page title (e.g., `intitle:"index of"`).
+    - `inurl:` - Looks for specific text inside the web address itself (e.g., `inurl:admin` or `inurl:login`).
+    - `intext:` - Searches for words appearing in the body text of a page.
 
 **DNS records:** Public settings for a domain.
 
-**MX:** Mail server.
+  - **MX:** Mail server.
 
-**TXT:** Text notes and policies.
+  - **TXT:** Text notes and policies.
 
-**NS:** Name server.
+  - **NS:** Name server.
 
-**A/AAAA:** IPv4/IPv6 address.
+  - **A/AAAA:** IPv4/IPv6 address.
 
-**CNAME:** Alias.
+  - **CNAME:** Alias.
 
-**SPF:** Who may send email for a domain.
+  - **SPF:** Who may send email for a domain.
 
-**DMARC:** What to do with email that fails checks.
+  - **DMARC:** What to do with email that fails checks.
 
 **Certificate Transparency:** Public logs of website certificates.
 
+  - It is a publc, append-only logging system that tracks TLS/SSL certificates issued by Certificate Authorities (CAs) so anyone can audit them for mistakes or fraud. Major web browsers require proof of CT logging before they will trust a public website.
+  - Resources / Further reading:
+    - *crt.sh:** A free search tool that indexes publc CT logs to find SSL/TLS certificates and subdomains tied to a domain or organization (https://crt.sh/).
+    - **MDN:** https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Certificate_Transparency (Developer-oriented overview of CT logs, signed certificate timestamps (SCTs), browser requirements and specifications)
+    - **certificate.transparency.dev:** https://certificate.transparency.dev/howctworks/ (How CAs, logs, monitors and browsers work together)
+    - **DigiCert:** https://www.digicert.com/faq/certificate-transparency (How CT helps detect fraudulent or wrongly issued certificates)
+
 **Stack fingerprinting:** Working out what software a site runs.
+
+  - Identifies the software, frameworks, servers, and network stacks running behind a target. Can be used to map an organization's attack surface.
+  - How?
+    - Inspecting HTTP response headers of a website: `Server`, `X-Powered-By`, and `Set-Cookie` headers.
+    - Inspecting the HTML of a website: the `generator` meta tag, script and asset paths (`/wp-content/`, `/static/js/`).
+    - **Wappalyzer:** Names the stack and the versions it can see; an outdated version is the finding (https://www.wappalyzer.com/).
 
 **OPSEC:** Protecting details that could reveal you when combined.
 
@@ -140,6 +173,24 @@ Technology does not matter if human error occurs.
 `intitle:"index of"`: find open server folders
 
 `%.target.is`: search on crt.sh to find subdomains
+
+**Sherlock, Epieos:** find accounts by username or email
+
+**Yandex Images, Google Lens, TinEye:** reverse image search
+
+**Whois:** doman registration details
+
+**DNSDumpster:** find subdomains
+
+**crt.sh:** search certificate logs
+
+**Wayback Machine:** view old or deleted web pages
+
+**pdfinfo, exiftool:** read file metadata
+
+**Wappalyzer:** identify a website's software
+
+**OSINT Framework:** directory of more tools
 
 # Lecture 6 Computer Networks (part 1)
 
