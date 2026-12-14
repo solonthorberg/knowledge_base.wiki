@@ -77,6 +77,70 @@ Technology does not matter if human error occurs.
 - Physical Separation (do not conduct investigations on your personal devices).
 - Copy/Paste Discipline (ensure you do no accidentally paste a personal URL or password into a research window).
 
+## Terminology
+
+**OSINT (Open Source Intelligence):** Gathering and analysing information that's public and legal to access.
+
+**Reconnaissance:** Collecting information before an attack or test.
+
+**Target profiling:** Researching a target's people and technology.
+
+**Doxing:** Exposing someone's identity or address to harm them.
+
+**Google dorking:** Searching with special operators.
+
+**Whois:** Shows who registered a domain, and when.
+
+**DNS records:** Public settings for a domain.
+
+**MX:** Mail server.
+
+**TXT:** Text notes and policies.
+
+**NS:** Name server.
+
+**A/AAAA:** IPv4/IPv6 address.
+
+**CNAME:** Alias.
+
+**SPF:** Who may send email for a domain.
+
+**DMARC:** What to do with email that fails checks.
+
+**Certificate Transparency:** Public logs of website certificates.
+
+**Stack fingerprinting:** Working out what software a site runs.
+
+**OPSEC:** Protecting details that could reveal you when combined.
+
+**Reciprocal surveillance:** The target sees you looking.
+
+**Browser fingerprinting:** Identifying your device by its settings.
+
+**VPN/Tor:** Hide your IP address from the target.
+
+**Tails OS:** A USB operating system that uses Tor and forgets everything by default.
+
+**Sock puppet:** A fake online identity.
+
+**Cross-contamination:** Mixing your real identity with your research one.
+
+## Tools and commands
+
+`dig target.is MX`: find the mail server
+
+`dig target.is TXT`: show text records, including SPF
+
+`dig +short target.is NS`: find the name servers
+
+`site:linkedin.com "project manager"`: search only one website
+
+`filetype:pdf "confidential"`: find a certain file type
+
+`intitle:"index of"`: find open server folders
+
+`%.target.is`: search on crt.sh to find subdomains
+
 # Lecture 6 Computer Networks (part 1)
 
 ## Lecture Notes
