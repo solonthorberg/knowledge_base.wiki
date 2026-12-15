@@ -9,30 +9,22 @@ Attack surface is all the potential vulnerabilities in a system that an attacker
 ### 1. Digital surface (Software and Networks)
 * Public Facing websites / APIs
 * Open network ports
-* Unpached OS vulnerabilities
-* Software supply chain
 
 ### 2. Physical Surface (Hardware and Access)
 * Laptops
 * Mobile devices
 * removable media 
-* loT sensors
-* Open ports
-* Physical access to servers
 
 ### 3. Human Surface (People and Procedures)
 * phishing
 * weak password habits
-* insider threats
-* third party vendors
 
 ## History of Attacks
 
 ## Creeper (1971)
 * Developed by Bob Thomas at BBN Technologies.
 * Considered the first computer worm.
-* Used the TENEX operating system.
-* Travelled between computers on ARPANET (the predecessor of the internet).
+* Travelled between computers on ARPANET.
 * Displayed the message: “I'm the Creeper, catch me if you can.”
 * Attempted to print something before moving to another computer.
 * Did not delete files or steal personal information.
@@ -40,7 +32,6 @@ Attack surface is all the potential vulnerabilities in a system that an attacker
 ## North Kores's First Cyber Warriors (1986)
 * North Korea invested resources in developing cyber capabilities despite economic sanctions.
 * Hired 25 Russian instructors to train cyber-warriors.
-* Training took place at Mirim Command Automation College, now known as Kim Il Military College.
 * The Korea Computer Center was established in 1990 and expanded internationally.
 
 ## Morris Worm (1988)
@@ -71,7 +62,7 @@ Attack surface is all the potential vulnerabilities in a system that an attacker
 * Some organisations temporarily shut down their email systems to stop it spreading.
 
 ## Ukrainian Power Grid Attack (2015)
-* Occurred on 23 December 2015.
+* Occurred 23 December 2015.
 * Suspected attacker: Sandworm group.
 * Phishing was used to obtain administrator credentials.
 * BlackEnergy malware was involved.
@@ -107,8 +98,7 @@ What is Cyber defence? it is acting in anticipation to oppose an attack through 
 ## Three aspects
 * Anticipation 
 Identify vulnerabilities.
-Monitor threat intelligence (information about existing potential threats)
-Intercept adversaries (attackers).
+Monitor threat intelligence 
 
 * Cyber domain
 Protect technical infrastructure.
@@ -117,7 +107,6 @@ Use threat hunting (actively searching for threats within system) , deception an
 * Cognitive domain
 Protect human decision-making.
 Defend against social engineering and disinformation.
-
 
 Notes:
 Firewall: A security mechanism that controls network traffic according to security rules.
@@ -169,14 +158,6 @@ The CIA model is simplified and doesnt cover authenticity, non repudiation, acco
 * Adding files - Inserting malicious content
 * Corporate espionage - Stealing confidential business information
 * Information warfare - Using information to manipulate or harm an opponent.
-
-## Political Manipulation
-
-news article about a UK politician resigning following a scandal involving material found on an office computer
-
-## The bugged Embassy Case 
-
-In 1969, the US and Soviet Union agreed to build new embassy complexes. Soviet construction workers installed spying equipment inside the American embassy in Moscow. The building became unusable. Surveillance equipment could transmit written and verbal communications outside the building. The US spent $23 million on the building and more than twice that investigating the surveillance equipment.
 
 ## Attack Surface Reduction or ASR
 
