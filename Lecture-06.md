@@ -101,16 +101,6 @@ Technology does not matter if human error occurs.
     - Deanonymizing / outing
     - Cyberstalking / online harassment
 
-**Google dorking:** Searching with special operators.
-
-  - Using advanced search operators on Google to find specific, hard-to-spot, or unintentionally exposed public information.
-  - Examples:
-    - `site:` - Limits results to one domain or top-level domain (e.g., `site:example.com` or `site:.gov`.
-    - `filetype:` or `ext:` - Filters by file format like `pdf`, `xls`, `csv`, `log`, or `sql`.
-    - `intitle:` - Looks for a word or phrase inside the page title (e.g., `intitle:"index of"`).
-    - `inurl:` - Looks for specific text inside the web address itself (e.g., `inurl:admin` or `inurl:login`).
-    - `intext:` - Searches for words appearing in the body text of a page.
-
 **DNS records:** Public settings for a domain.
 
   - **MX:** Mail server.
@@ -131,7 +121,7 @@ Technology does not matter if human error occurs.
 
   - It is a publc, append-only logging system that tracks TLS/SSL certificates issued by Certificate Authorities (CAs) so anyone can audit them for mistakes or fraud. Major web browsers require proof of CT logging before they will trust a public website.
   - Resources / Further reading:
-    - *crt.sh:** A free search tool that indexes publc CT logs to find SSL/TLS certificates and subdomains tied to a domain or organization (https://crt.sh/).
+    - **crt.sh:** A free search tool that indexes publc CT logs to find SSL/TLS certificates and subdomains tied to a domain or organization (https://crt.sh/).
     - **MDN:** https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Certificate_Transparency (Developer-oriented overview of CT logs, signed certificate timestamps (SCTs), browser requirements and specifications)
     - **certificate.transparency.dev:** https://certificate.transparency.dev/howctworks/ (How CAs, logs, monitors and browsers work together)
     - **DigiCert:** https://www.digicert.com/faq/certificate-transparency (How CT helps detect fraudulent or wrongly issued certificates)
@@ -146,43 +136,97 @@ Technology does not matter if human error occurs.
 
 **OPSEC:** Protecting details that could reveal you when combined.
 
+  - The process of protecting individual pieces of data that could be grouped together to give away critical information (like your identity or location).
+  - Preventing adversaries from being able to piece together your plans, actions, or vulnerabilities.
+  - To do this you want to:
+    - Compartmentalize accounts and devices
+    - Limit your external footprint
+    - Monitor what's already out (leaks or breaches)
+    - (and more)
+
 **Reciprocal surveillance:** The target sees you looking.
+
+  - Example: If you investigate a sophisticated target, they can read their server logs and see who is looking and from where. OPSEC can avoid giving away your identity or location.
 
 **Browser fingerprinting:** Identifying your device by its settings.
 
+  - Screen size, fonts and user agent identify a device even without cookies.
+  - Fix: Use a script blocker, and a browser that has never logged into your own accounts.
+
 **VPN/Tor:** Hide your IP address from the target.
+
+  - **VPN (Virtual Private Network):** creates an encrypted connection over a public network like the internet, routing your traffic through a server to hide your IP address and protect your data in transit.
+
+  - **Tor (The Onion Router):** hides your internet activity and identity by routing traffic through multiple encrypted relays - no single relay sees both who you are and what site you visit.
+    - It is a free, open-source network and privacy tool (https://www.torproject.org/)
 
 **Tails OS:** A USB operating system that uses Tor and forgets everything by default.
 
+  - Tails (The Amnesic Incognito Live System) is a Free open-source Linux operating system designed for privacy and anonymity that boots from a USB drive and routes all internet traffic through the Tor traffic.
+  - It runs in memory (RAM) and leaves no trace on the host computer's hard drive unless you explicitly save data to an encrypted Persistent Storage partition on your USB stick.
+  - Features:
+    - It forces all network traffic thorugh the Tor network and blocks non-Tor connections.
+    - It wipes session data from RAM on shutdown
+    - It comes pre-loaded with privacy tools like Tor Browser, Thunderbird and metadata-cleaning tools
+
 **Sock puppet:** A fake online identity.
 
-**Cross-contamination:** Mixing your real identity with your research one.
+  - It is used to conceal a personðs or organization's real identity.
+  - They can be used to gather intelligence safely without being detected
+  - Can also be used for malicious purposes, like deception and social engineering
+
+  - **Things to keep in mind:**
+    - Cross-contamination: logging into a personal account on the same browsser,  using a traceable photo or leaking any personal information can blow cover.
+    - Sock puppets frequently violate platform Terms of Service, and depending on how the account is used (impersonation, fraud, harassment, or unauthorized acces) they can also carry legal risk.
 
 ## Tools and commands
 
-`dig target.is MX`: find the mail server
+`dig` (Domain Information Groper): a command-line tool used to query DNS name servers, inspect DNS records, and troubleshoot domain resolution issues.
 
-`dig target.is TXT`: show text records, including SPF
+  - Examples:
+    - Basic A record lookup: `dig target.is`
+    - Short answer only: `dig target.is +short`
+    - Query a specific DNS server: `dig target.is @1.1.1.1`
+    - Look up mail servers: `dig target.is MX`
+    - Look up name servers: `dig +short target.is NS`
+    - Look up TXT records (SPF, verification, etc.): `dig target.is TXT`
+    - Reverse DNS lookup (IP to domain): `dig -x 1.1.1.1`
+    - Trace the full resolution path: `dig target.is +trace`
 
-`dig +short target.is NS`: find the name servers
+  - Operating Systems:
+    - macOS: Pre-installed
+    - Linux: Package manager
+    - Windows: Not built in natively, can run it via WSL
 
-`site:linkedin.com "project manager"`: search only one website
+  - The dig Linux man page: https://linux.die.net/man/1/dig
 
-`filetype:pdf "confidential"`: find a certain file type
+**Google dorking:** Searching with special operators.
 
-`intitle:"index of"`: find open server folders
+  - Using advanced search operators on Google to find specific, hard-to-spot, or unintentionally exposed public information.
+  - Examples:
+    - `site:` - Limits results to one domain or top-level domain (e.g., `site:example.com` or `site:.gov`.
+    - `filetype:` or `ext:` - Filters by file format like `pdf`, `xls`, `csv`, `log`, or `sql`.
+    - `intitle:` - Looks for a word or phrase inside the page title (e.g., `intitle:"index of"`).
+    - `inurl:` - Looks for specific text inside the web address itself (e.g., `inurl:admin` or `inurl:login`).
+    - `intext:` - Searches for words appearing in the body text of a page.
 
-`%.target.is`: search on crt.sh to find subdomains
+**crt.sh:** search certificate logs
+  - A free search tool that indexes publc CT logs to find SSL/TLS certificates and subdomains tied to a domain or organization (https://crt.sh/).
+  - Searching on crt.sh to find subdomains: `%.target.is`
 
 **Sherlock, Epieos:** find accounts by username or email
+  - **Sherlock:** A free open-source Python command-line tool that hunts usernames across hundreds of websites.
+    - Can be used to track where a person or handle reuses the same username across platforms.
+    - Runs locally via CLI, supports bulk searches, and exports results to formats like CSV or JSON.
+    - Runs on Windows, macOS and Linux and installed via Python package managers or by running the official Sherlock Docker image.
+  - **Epieos:** A web-based reverse lookup tool that takes an email address or phone number to find linked public profiles, Google account details (like profile photos, names, or public reviews), and associated accounts without notifying the target. 
+    - https://epieos.com/
 
 **Yandex Images, Google Lens, TinEye:** reverse image search
 
 **Whois:** doman registration details
 
 **DNSDumpster:** find subdomains
-
-**crt.sh:** search certificate logs
 
 **Wayback Machine:** view old or deleted web pages
 
