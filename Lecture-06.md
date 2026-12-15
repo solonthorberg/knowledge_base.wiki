@@ -463,3 +463,15 @@ Physical Interface Trust (e.g., BadUSB)
 ## Terminology
 
 ## Tools and commands
+
+**LAN (Local Area Network):** A computer network that connects devices within a small, single physical location.
+  - Examples: A home, office, school
+  - Used for communication locally and sharing resources.
+  - Typically uses Ethernet cables, Wi-Fi, or both to link computers, phones, printers, and servers.
+
+**Packet switching:** A networking method that breaks data into small blocks called packets and sends them across a shared network without reserving a dedicated path.
+  - Older circuit-switched phone calls held an entire line open, but with packet switching, many users share the same links dynamically.
+  - Packets take any pagh and then the receiver reassembles them.
+
+**MAC address (Media Access Control address):** A unique hardware identifier assigned to a device's network adapter.
+  - Examples of network adapters: 
