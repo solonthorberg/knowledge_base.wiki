@@ -22,14 +22,10 @@ Different CLI's
 
 The Unix family
 * One shell language, several different shells.
-* Bash – POSIX sh with extra features (arrays, [[ ]]). Default on most Linux systems.
-* Zsh – similar language to Bash but with more configuration options. Default on macOS.
 
 The Windows family
 * Same idea as Unix shells but different pipelines.
 * PowerShell – administration shell. Pipes carry .NET objects instead of text.
-* CMD – legacy Windows command prompt, unmaintained but not deprecated.
-* WSL – Windows Subsystem for Linux. Allows Bash/Zsh to run inside a Linux system within Windows.
 
 Not shells
 
@@ -63,6 +59,62 @@ Not shells
 * grep "txt" – search for text.
 * find . -name "X" – find files by name.
 * grep -R "txt" – recursively search files by content.
+* sort - sorts lines of text.
+* uniq - Removes adjacent duplicate lines.
+* cut - extracts specific fields from text.
+* awk - extracts & processes columns of text. 
+* sed - searches&replaces text using patterns.
+* tr - replaces or deletes individual characters.
+* strings - extracts readable text from binary files.
+* jq - extracts and proc esses JSON data.
+* tee - displays output while saving it to file.
+
+## File permissions and priviledges
+
+* Chmod - changes file read, write and execute/change permissions. 
+* Chown - changes the owner of file.
+* Sudo - ex ecutes cmd with elevated privileges.
+* Sudo -l - lists cmds the user is permitted to run using sudo. 
+* Passwd - changes user's password.
+* getfacl - displays file's access control list.
+* setfacl - modifies file's access control list. 
+
+## Operating System
+
+* ps - displays running processes.
+* top - displays running processes &resource usage in real time.
+* kill - sends signal to process, usually to terminate it.
+* systemc tl - starts, sto ps,manages system services.
+* journalctl - reads Linux system & service logs. 
+* ditctl - configures Linux security auditing.
+* crontab - creates and manages commands that run automatically at sche duled times.
+
+## Networking
+
+* ping - tests whether network host is reachable using ICMP.
+* traceroute - sh ows the network path to destination.
+* nmap - discovers network hosts, open ports, running serv ices.
+* dig - queries DNS records.
+* nslookup - looks up DNS information.
+* whois - retrieves domain regis tration information.
+* arp - displays/manages IP-to-MAC address mappings.
+* ip addr - displays network interfaces&IP addresses.
+* ip route - displays routing table.
+* net stat - displays network connections and listening ports.
+* tcpdump - captures & examines network packets.
+* ssh - establishes encrypted connection to remote computer. 
+* ssh - keygen-generates SSH public and private keys.
+* ssh -L - cre ates a secure tunnel that forwards local port to remote destination.
+
+## Security and virtualization
+* sha256sum - calculates SHA-256 hash of data/file. 
+* openssl - performs cryptographic operati ons&manages certificates.
+* curl - sends HTTP requests&retrieves server responses.
+* gobuster - disc overs hidden web directories&resources. 
+* nikto - scans web servers for known security weak nes ses.
+* sqlmap - automates SQL injection test ing.
+* qemu - img-manages &converts virtual machine dis k images.
+* podman - creates, runs and manages containers. 
 
 ### More advanced Commands
 
@@ -71,19 +123,6 @@ A mechanism that connect the output of one program to the input of another.
 
 Example: cat notes.txt | wc -l
 This counts the lines in notes.txt
-
-#### Redirection: <, >, >>, 2>, tee
-Redirection sends a command's input or output to a file instead of the terminal.
-
-- `<`: reads input from a file. Example: `wc -l < notes.txt` counts the lines in `notes.txt`.
-- `>`: writes output to a file, overwriting it. Example: `ls -l > files.txt` saves the listing to `files.txt`.
-- `>>`: appends output to the end of a file. Example: `date >> log.txt` adds the current date to `log.txt`.
-- `2>`: redirects error messages (stderr). Example: `find / -name "X" 2> errors.txt` saves the permission errors to `errors.txt`.
-- `tee`: writes output to the screen and a file at once. Example: `ls -l | tee files.txt` shows the listing and saves it to `files.txt`. Add `-a` (`tee -a`) to append instead of overwrite.
-
-AT PAGE 10 OUT OF 50 
-REST UNFINISHED
-
 
 ---------------------------------------
 
