@@ -9,3 +9,5 @@
 - Jingjing Wang - jingjing25
 - Pedro Lopes - pedro24
 - Elmar Fossberg - elmar23
+- Gabríel Máni Sigvaldason - gabriels25
+- Hugi Svörfuður Heimisson - hugih23
