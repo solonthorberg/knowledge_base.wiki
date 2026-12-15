@@ -222,9 +222,30 @@ Technology does not matter if human error occurs.
   - **Epieos:** A web-based reverse lookup tool that takes an email address or phone number to find linked public profiles, Google account details (like profile photos, names, or public reviews), and associated accounts without notifying the target. 
     - https://epieos.com/
 
-**Yandex Images, Google Lens, TinEye:** reverse image search
+**Google Lens, TinEye, Yandex Images:** reverse image search
+  - **Google Lens:** To identfy objects, products, text, and landmarks.
+    - Best at visual identification. Great at spotting products, translating text in images, identifying plants or animals, and finding visually similar items. 
+    - Less focused on strict exact file source tracing.
+  - **TinEye:** To trace exact or edited copies of a file.
+    - Built to find where an image (including cropped, resized, or edited versions) appears online and check publication dates.
+    - Not built to find "similar-but-different".
+    - https://tineye.com/
+  - **Yandex Images:** To use as a second broad search engine when Google comes up empty.
+    - Often stronger on buildings, places outside Western coverage, and visually similar matches.
+    - Weaker for Western sources.
+    - https://yandex.com/images
 
 **Whois:** doman registration details
+
+  - A lookup protocol used to check registration details for domain names, IP addresses, and autonomous systems.
+  - Whois shows: 
+    - Registration dates: When a domain was created, updated and when it expires.
+    - Registrar info: Which company manages the domain and its contact details.
+    - Nameservers: Which servers handle the domain's DNS.
+    - Registrant details: Owner or organization info, often hide personal data.
+  - How to run a lookup:
+    - Web tools: lookup sites such as WhoIs (https://who.is/) and Whois.com (https://www.whois.com/)
+    - Command line: run `whois target.is` or `whois 1.1.1.1` in a  Mac or Linux terminal.
 
 **DNSDumpster:** find subdomains
 
