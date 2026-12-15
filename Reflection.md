@@ -61,7 +61,7 @@ The following contributions are based on the available GitHub Wiki revision hist
 | Sólon Thorberg Helgason | Established the initial Wiki structure, created multiple lecture pages and contributed to Lectures 01, 03 and 07. |
 | Ardís Marela Unnarsdóttir | Contributed to Lectures 06 and 13. |
 | Iðunn María Gunnarsdóttir | Contributed to Lectures 01, 02, 03 and 04, and helped establish the Reflection page. |
-| Jingjing Wang | Contributed to Lectures 05, 08, 10, 11, 12 and 15, updated the group member information and prepared the final group reflection. |
+| Jingjing Wang | Contributed to Lectures 05, 08, 10, 11, 12 and 15, and prepared the final group reflection. |
 | Pedro André Pinto Lopes | Contributed to Lecture 02 through multiple revisions. |
 | Massimiliano Bolognini | Contributed to Lecture 09, subject to confirmation of the GitHub account. |
 | Elmar Fossberg Rúnarsson | Contributed to Lecture 14. |
