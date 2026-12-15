@@ -83,14 +83,20 @@ Technology does not matter if human error occurs.
 
   - Example: Looking up Whois/domain history, DNS records, and subdomains to see who owns a website and spot lookalike phishing domains.
 
+***
+
 **Reconnaissance:** Collecting information before an attack or test.
 
   - E.g. External Attack Surface Mapping: Used by red hats to map external assets and spot weaknesses before attackers.
+
+***
 
 **Target profiling:** Researching a target's people and technology.
 
   - The publicly available information about the individual or organization is gathered and correlated to build a picture of the target.
     - Focus areas for organizations: Domains, subdomains, exposed tech stack, leadership, key staff, public filings, job postings and physical footprint.
+
+***
 
 **Doxing:** Exposing someone's identity or address to harm them.
 
@@ -100,6 +106,8 @@ Technology does not matter if human error occurs.
     - Doxxing, Dropping dox / dropping docs / doc dropping
     - Deanonymizing / outing
     - Cyberstalking / online harassment
+
+***
 
 **DNS records:** Public settings for a domain.
 
@@ -117,6 +125,8 @@ Technology does not matter if human error occurs.
 
   - **DMARC:** What to do with email that fails checks.
 
+***
+
 **Certificate Transparency:** Public logs of website certificates.
 
   - It is a publc, append-only logging system that tracks TLS/SSL certificates issued by Certificate Authorities (CAs) so anyone can audit them for mistakes or fraud. Major web browsers require proof of CT logging before they will trust a public website.
@@ -126,6 +136,8 @@ Technology does not matter if human error occurs.
     - **certificate.transparency.dev:** https://certificate.transparency.dev/howctworks/ (How CAs, logs, monitors and browsers work together)
     - **DigiCert:** https://www.digicert.com/faq/certificate-transparency (How CT helps detect fraudulent or wrongly issued certificates)
 
+***
+
 **Stack fingerprinting:** Working out what software a site runs.
 
   - Identifies the software, frameworks, servers, and network stacks running behind a target. Can be used to map an organization's attack surface.
@@ -133,6 +145,8 @@ Technology does not matter if human error occurs.
     - Inspecting HTTP response headers of a website: `Server`, `X-Powered-By`, and `Set-Cookie` headers.
     - Inspecting the HTML of a website: the `generator` meta tag, script and asset paths (`/wp-content/`, `/static/js/`).
     - **Wappalyzer:** Names the stack and the versions it can see; an outdated version is the finding (https://www.wappalyzer.com/).
+
+***
 
 **OPSEC:** Protecting details that could reveal you when combined.
 
@@ -144,14 +158,20 @@ Technology does not matter if human error occurs.
     - Monitor what's already out (leaks or breaches)
     - (and more)
 
+***
+
 **Reciprocal surveillance:** The target sees you looking.
 
   - Example: If you investigate a sophisticated target, they can read their server logs and see who is looking and from where. OPSEC can avoid giving away your identity or location.
+
+***
 
 **Browser fingerprinting:** Identifying your device by its settings.
 
   - Screen size, fonts and user agent identify a device even without cookies.
   - Fix: Use a script blocker, and a browser that has never logged into your own accounts.
+
+***
 
 **VPN/Tor:** Hide your IP address from the target.
 
@@ -159,6 +179,8 @@ Technology does not matter if human error occurs.
 
   - **Tor (The Onion Router):** hides your internet activity and identity by routing traffic through multiple encrypted relays - no single relay sees both who you are and what site you visit.
     - It is a free, open-source network and privacy tool (https://www.torproject.org/)
+
+***
 
 **Tails OS:** A USB operating system that uses Tor and forgets everything by default.
 
@@ -168,6 +190,8 @@ Technology does not matter if human error occurs.
     - It forces all network traffic thorugh the Tor network and blocks non-Tor connections.
     - It wipes session data from RAM on shutdown
     - It comes pre-loaded with privacy tools like Tor Browser, Thunderbird and metadata-cleaning tools
+
+***
 
 **Sock puppet:** A fake online identity.
 
@@ -200,6 +224,8 @@ Technology does not matter if human error occurs.
 
   - The dig Linux man page: https://linux.die.net/man/1/dig
 
+***
+
 **Google dorking:** Searching with special operators.
 
   - Using advanced search operators on Google to find specific, hard-to-spot, or unintentionally exposed public information.
@@ -210,9 +236,13 @@ Technology does not matter if human error occurs.
     - `inurl:` - Looks for specific text inside the web address itself (e.g., `inurl:admin` or `inurl:login`).
     - `intext:` - Searches for words appearing in the body text of a page.
 
+***
+
 **crt.sh:** search certificate logs
   - A free search tool that indexes publc CT logs to find SSL/TLS certificates and subdomains tied to a domain or organization (https://crt.sh/).
   - Searching on crt.sh to find subdomains: `%.target.is`
+
+***
 
 **Sherlock, Epieos:** find accounts by username or email
   - **Sherlock:** A free open-source Python command-line tool that hunts usernames across hundreds of websites.
@@ -221,6 +251,8 @@ Technology does not matter if human error occurs.
     - Runs on Windows, macOS and Linux and installed via Python package managers or by running the official Sherlock Docker image.
   - **Epieos:** A web-based reverse lookup tool that takes an email address or phone number to find linked public profiles, Google account details (like profile photos, names, or public reviews), and associated accounts without notifying the target. 
     - https://epieos.com/
+
+***
 
 **Google Lens, TinEye, Yandex Images:** reverse image search
   - **Google Lens:** To identfy objects, products, text, and landmarks.
@@ -235,6 +267,8 @@ Technology does not matter if human error occurs.
     - Weaker for Western sources.
     - https://yandex.com/images
 
+***
+
 **Whois:** doman registration details
 
   - A lookup protocol used to check registration details for domain names, IP addresses, and autonomous systems.
@@ -247,15 +281,47 @@ Technology does not matter if human error occurs.
     - Web tools: lookup sites such as WhoIs (https://who.is/) and Whois.com (https://www.whois.com/)
     - Command line: run `whois target.is` or `whois 1.1.1.1` in a  Mac or Linux terminal.
 
+***
+
 **DNSDumpster:** find subdomains
+
+  - A free onlne domain research and DNS reconnaissance tool that maps out subdomains, DNS records, and related host infrastructure for a given domain https://dnsdumpster.com/.
+
+***
 
 **Wayback Machine:** view old or deleted web pages
 
+  - A free digital archive that lets you view past snapshots of over one trillion web pages https://web.archive.org/.
+
+***
+
 **pdfinfo, exiftool:** read file metadata
+
+  - `pdfinfo` prints metadata, page details, and document properties from a PDF file.
+    - Usage: `pdfinfo document.pdf`
+    - Output fields include:
+      - Metadata: title, subject, keywords, author, creator, producer, creation date and modification date.
+      - Document properties: page count, page size/dimensions, file size, PDF version.
+      - Security: encryption status, permissions, forms and JavaScript presence.
+    - Available on Linux, macOS and Windows
+  - `exiftool` lets you read, write and delete metadata from images, audio and video files.
+    - Examples:
+      - View all metadata: `exiftool photo.jpg`
+      - View specific tags: `exiftool -DateTimeOriginal -GPSLatitude photo.jpg`
+    - Runs on Windows, macOS and Linux.
+
+***
 
 **Wappalyzer:** identify a website's software
 
+  - A technology profiles that detects the software, frameworks, and tools used to build websites.
+  - Can be used through the web platform (https://www.wappalyzer.com/), APIs, browser extensions, and it also connects with tools like HubSpot and Slack.
+
+***
+
 **OSINT Framework:** directory of more tools
+
+  - A free, browser-based directory that organizes OSINT tools and public data sources into a clickable tree. I helps researchers and investigators find free tools for looking up publc information. https://osintframework.com/
 
 # Lecture 6 Computer Networks (part 1)
 
@@ -393,3 +459,7 @@ Physical Interface Trust (e.g., BadUSB)
 - ARP poisoning: dynamic ARP inspection, or static ARP entries on the hosts that matter.
 - A rogue device on a wall port: the port authenticates the device before it gets a network.
 - BadUSB: no software control exists, disable the port or trust only your own cables.
+
+## Terminology
+
+## Tools and commands
