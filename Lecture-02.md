@@ -169,6 +169,7 @@ A process running on the host's kernel with a restricted view of the system.
 - Users: User and group IDs. A process inside the container might believe it is root.
 - Control Groups (cgroups): Limit resources such as CPU and memory.
 
+----------------------------------------------------------------------------------------------
 
-
+Further Studies
 
