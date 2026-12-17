@@ -109,10 +109,24 @@ A lookup table is not intelligent, and neither is a natural language user interf
 ### AI and learning
 
 **Artificial intelligence (AI):** The broad field of systems that learn, reason, plan, perceive or act.
+  - Programs that follow explicit logic or search trees to play games, route tasks, or trigger basic alerts without learning from new data.
+  - Examples:
+    - Rule-based systems and chess engines
+    - Keyword spam filters (filters using fixed if-then rules)
+    - ChatGPT, Claude, and Gemini
+    - Navigation and routing
 
 **Machine learning:** Methods that learn patterns from data or experience.
+  - Models trained on evolving data rather than relying only on static rules.
+  - Examples:
+    - Recommendation engines (predicting what you like based on history)
+    - Banks flagging unusual transactions
 
 **Deep learning:** Machine learning using neural networks with many layers.
+  - Examples:
+    - Face recognition and visual search
+    - Speech recognition and noise removal
+    - LLMs
 
 **Reinforcement learning:** Learning by trial and error to maximise a reward.
 
@@ -121,42 +135,70 @@ A lookup table is not intelligent, and neither is a natural language user interf
 **Feedback learning:** Improving a system using feedback on its outputs.
 
 **Large language model (LLM):** A large neural network trained on text to predict and generate language.
+  - Trained on large amounts of text, code or other media to understand, summarize, translare and generate human-like language.
+  - Predicts the most likely next token (a word, subword or character) given the surrounding context.
 
-**Human in the loop (HITL):** People review, correct or approve what the system does.
+**Human in the loop (HITL):** People review, correct or approve what the system does. The system stops and waits for a person to approve, edit or reject before proceeding.
+  - Compared to:
+    - Human on the loop (HOTL): automation runs on its own while someone monitors a dashboard and intervenes by exception.
+    - Human out of the loop: full autonomy with no real-time human check.
 
 **Retrieval-augmented generation (RAG):** Fetching relevant documents and giving them to the model as context for its answer.
+  - It is a technique that lets a large language model look up relevant external information before writing an answer, so responses stay accurate, current and grounded in specific sources.
 
 ***
 
 ### Training and data
 
 **Training data:** The examples a model learns from.
+  - Text, images, audio, video, code, etc.
 
 **Data annotation:** People labelling or rating data for training or evaluation.
+  - People label raw data (like text, images, audio, video or code) so that AI and ML models can learn to recognize patterns and make accurate predictions.
+  - AI companies rely on human contractors to create and evaluate training data.
 
 **Supervised fine-tuning (SFT):** Further training a model on example inputs paired with desired outputs.
+  - SFT adapts a pre-trained model to teach it to match a specific style or handle tasks more reliably than raw pre-training alone.
+  - Further refines helpfulness, reasoning, and safety.
 
 **A/B testing:** Comparing two versions to see which performs or is preferred.
+  - Used to evaluate a specific change.
+  - Part of traffic is sent to version A and rest to version B at the same time, randomly.
 
 **Token:** The unit of text a model processes, often part of a word.
+  - Understanding and counting tokens: https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens
 
 ***
 
 ### Agents
 
-**Agent:** A system in which a LLM decides what happens next, often by calling tools.
+**Agent:** A system in which an LLM decides what happens next, often by calling tools.
+  - An autonomous software system that uses artificial intelligence to pursue goals, make decisions and execute tasks using external tools and memory.
+  - This is different from standard chatbots that only respond to prompts.
+  - Agents can plan and take action independently within set guardrails.
 
-**Tool call:** A model's request to run something, such as a search or shell command.
+**Tool call:** A model's request to perform external actions instead of relying only on text generation.
+  - Examples:
+    - Querying a database
+    - Searching the web
+    - Running code
+    - Updating records
+  - The application executes the tool and feeds the result back to the model so it can finish the task (loop).
 
 **Agent harness:** The software around the model that supplies prompts, tools, memory and the loop.
+  - Model provides reasoning
+  - Harness runs the loop, manages state and enforces boundaries
+  - Structured vs. minimalist?
+    - Freehand harness leaves the decisions to the model: https://microsoft.github.io/FreeHand/
 
 **Coding agent:** An agent that reads, changes and tests code.
-
-**Heartbeat:** A scheduled wake-up where an agent checks for work.
+  - Does so to achieve a goal with minimal human intervention.
+  - They actively run terminal commands, edit multiple files, observe errors, and self-correct.
 
 **Real-time program:** A program whose correctness depends on meeting timing deadlines.
 
 **MCP (Model Context Protocol):** An open standard for connecting models to tools and data.
+  - https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro
 
 **The Bitter Lesson:** The idea that general methods using more computation eventually breat built-in human knowledge.
 
@@ -165,11 +207,15 @@ A lookup table is not intelligent, and neither is a natural language user interf
 ### Security
 
 **Yara rule:** A pattern used to identify and classify malware.
-
-**XXE:** Abuse of an XML parser through external entities.
-
-**SSRF:** Tricking a server into making requests on the attacker's behalf.
+  - Pattern matching to identify and classify files, memory dumps, or threat artifacts.
+  - Uses text strings, hex sequences, regular expressions and boolean logic.
 
 ## Further Studies / QNA
 
-### QNA
+### Further Studies
+
+**ARTEX**
+
+  - What could it do for an organisation testing its own services, and what does it do worse than a human team?
+  - Which property made it worth having and also made it impossible to leave available?
+  - Around 1500 clones remain on GitHub, many probably backdoored. Who is running it now, and on whose machines?
