@@ -677,14 +677,36 @@ Physical Interface Trust (e.g., BadUSB)
   - Relevant NVD records: https://nvd.nist.gov/vuln/detail/cve-2020-10135
   - Additional resources: https://ieeexplore.ieee.org/document/9152758
 
+***
+
 ### What is the best protection against Bluetooth attacks?
 
 The best protection against Bluetooth attacks is to turn Bluetooth off when not in use and to keep software and firmware updated. 
   - Disabling Bluetooth removes exposure to proximity scans, pairing traps and protocol exploits. 
   - Updates patch known vulnerabilities.
 
+***
+
 ### How to prevent or defend against attacks that use Rogue Access Points?
+
+The best defense against Rogue Access Point attacks is combining strict client connection habits with network-level monitoring and authentication.
 
 **Individuals**
 
+Individuals should protect themselves by verifying networks and encrypting traffic.
+  - Disable auto-connect
+  - Use a trusted VPN
+  - Verify network names with a representative of the hosting organization
+  - Stick to HTTPS websites
+  - Use cellular data instead
+  - Forget old public networks
+
 **Organizations**
+
+Organizations should combine automated detection, strong authentication, and physical controls to stop external spoofed hotspots and unauthorized APs plugged into office ports.
+
+  - Deploy a Wireless Intrusion Detection and Prevention System (WIDPS) to scan the airspace and identfy unauthorized WLAN devices and automatcally contain or block rogue devices.
+  - Isolate guest Wi-Fi into separate VLANs with strict firewall rules so unauthorized wireless traffic cannot reach internal corporate servers.
+  - Train employees and enforce policies.
+
+_Resources: https://pages.nist.gov/mobile-threat-catalogue/lan-pan-threats/LPN-0.html, https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-153.pdf_ 
