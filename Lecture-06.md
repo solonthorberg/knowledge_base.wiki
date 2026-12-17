@@ -462,16 +462,162 @@ Physical Interface Trust (e.g., BadUSB)
 
 ## Terminology
 
-## Tools and commands
-
 **LAN (Local Area Network):** A computer network that connects devices within a small, single physical location.
   - Examples: A home, office, school
   - Used for communication locally and sharing resources.
   - Typically uses Ethernet cables, Wi-Fi, or both to link computers, phones, printers, and servers.
 
+**
+
 **Packet switching:** A networking method that breaks data into small blocks called packets and sends them across a shared network without reserving a dedicated path.
   - Older circuit-switched phone calls held an entire line open, but with packet switching, many users share the same links dynamically.
   - Packets take any pagh and then the receiver reassembles them.
 
-**MAC address (Media Access Control address):** A unique hardware identifier assigned to a device's network adapter.
-  - Examples of network adapters: 
+**
+
+**MAC address (Media Access Control address):** A unique hardware identifier assigned to a device's NIC (Network Interface Card/Controller) to identify it on a local network.
+  - Every interface (Wi-Fi, Ethernet, Bluetooth, USB adapters, and virtual NICs) has its own MAC address.
+  - 12 hexadecimal characters split into six pairs.
+    - Example: 00:1A:2B:3C:4D:5E (Linux and macOS format) or 00-1A-2B-3C-4D-5E (Windows format).
+    - Cisco switches and routers use a dot-separated format.
+  - How to find a computer's MAC address:
+    - Linux: `ifconfig` (HWaddr)
+    - Windows: `getmac`
+    - MacOS: `ifconfig` (ether)
+
+**
+
+**IP address (Internet Protocol address):** A numerical label assigned to a device's network interface so routers can identify it and send data packets to the right place.
+  - IPv4 and IPv6 (see lecture 7)
+  - How to find a computer's local (private) IP address:
+    - Linux: `ip a` or `ip addr`
+    - Windows: `ipconfig`
+    - MacOS: `ifconfig`
+
+**
+
+**Domain name:** The human readable equivalent of an IP address. It identifies a site, service or email space on the internet. 
+  - Example: canvas.ru.is
+  - Top-level domain (TLD), second-level domain (2LD) and subdomains.
+
+**
+
+**DNS (Domain Name System):** Translates domain names into IP addresses.
+  - Example: When you type a domain name in a browser, DNS looks up the web server's IP address so your browser can fetch the page.
+  - Process:
+    - Your device/browser frst check their cache to see if they know the IP address.
+    - If not, your device asks a recursive DNS resolver.
+    - The recursive resolver checks root servers, then TLD servers, and finally authoritative name servers.
+    - The answer is cached.
+  - DNS cache poisoning (DNS spoofing) is an attack where attackers try to beat legitimate nameserver answers. This results in false DNS records slipping into a resolver's cache so lookups for a real domain send traffic to the wrong server.
+
+**
+
+**ARP (Address Resolution Protocol):** Maps an IP address to a physical MAC address on a local network.
+  - IP addresses route traffic across networks, but MAC addresses are necessary to deliver frames to the exact hardware on a local network.
+  - Process:
+    - Your device checks its local ARP cache first.
+    - If the MAC address isn't listed, it broadcasts an ARP request asking who has the target IP address.
+    - The matching device replies with its MAC address.
+  - How to view cached entries:
+    - Linux: `ip neigh show`
+    - Windows: `arp -a` (Command Prompt) or `Get-NetNeighbor` (PowerShell)
+    - MacOS: `arp -a`
+  - ARP poisoning (or ARP spoofing) is an attack where someonw sends fake ARP messages to trick devices into linking an attacker's MAC address with anothe device's IP address (MITM). Devices accept these false mappings because ARP does not verify the senders.
+
+**
+
+**Default gateway:** Forwards traffic from a local network (LAN) to other networks (like the internet) when the destination isn't on the local subnet.
+  - Usually the home or office router.
+
+**
+
+**MAC table:** A lookup table inside a network switch that maps device MAC addresses to specific switch ports so Ethernet frames go to the right destination instead of flooding every port.
+  - MAC flooding fills the MAC table, overloading the switch, until it fails open and broadcasts to all ports (like a hub).
+
+**
+
+**Routing table (Routing Information Base):** Helps a router decide the best path for forwarding data packets toward their destination.
+  - A routing table entry includes:
+    - Destination & subnet mask (most precise subnet mask wins)
+    - The IP address of the next router to hand the packet to (gateway / next hop)
+    - The port the packet leaves through (interface)
+    - A metric used to compare competing routes, like hops, bandwidth or delay (lower usually wins)
+
+**
+
+**BGP (Border Gateway Protocol):** The routing protocol that decides how traffic moves between Autonomous Systems (large networks).
+  - ASes announce which ranges they control and pick paths based on rules, business relationships and AS-level hop counts.
+  - BGP hijacking (prefix/route hijacking) happens when an AS falsely announces ownership of IP address prefixes it doesn't control, which reroutes internet traffic to the wrong place.
+
+**
+
+**Port:** A numbered endpoint (0-65,535) that routes incoming and outgoing traffic to a specific application or service on a device.
+  - Port numbers: 0-65,535
+    - 0-1023: well-known, reserved for core protocols (HTTP 80,  SSH 22)
+    - Hgher numbers ephemeral, one per client connection
+  - Every open port is a potential entry point, port scanning (`nmap`).
+
+**
+
+**Socket:** An endpoint that lets a program send and receive data over a network. Identified by an IP address, protocol and port number.
+  - Stream sockets (`SOCK_STREAM`): TCP sockets
+  - Datagram sockets (`SOCK_DGRAM`): UDP sockets
+
+**
+
+**Spoofing:** Faking the source address in a packet.
+  - Traffic looks like it came from a trusted source. Lets attackers bypass filters, intercept traffic, or launch amplification floods.
+
+**
+
+**Wiretapping:** Copper radiates, so it can be tapped without cutting the wire.
+  - Passive wiretapping listens to or records traffic.
+  - Active wiretapping alters, injects or redirects it.
+
+**
+
+**Jamming:** Denial of service against the medium (common on wireless).
+  - Disrupts communication channels by injecting interference, noise, or fake traffic so legitimate signals can't get through.
+
+**
+
+**Rogue device:** Any unauthorized or unapproved piece of hardware connected to a network.
+  - Anything plugged into a wall port is inside the firewall.
+
+**
+
+**Rogue Access Point:** Listens for client probe requests and answers them.
+  - If clients join it, the attacker can then capture packets, spoof DNS, or show a captive portal to collect credentials.
+
+**
+
+**Deauthentication attack:** A Wi-Fi DoS attack that kicks a device off a wireless network by forging disconnect messages.
+  - To disrupt: temporarily drop laptops, phones, or wireless security cameras offline.
+  - Handshake capture: forces a reconnect so attackers can capture the handshake for offline passwork cracking.
+  - Evil twin setups: knocks devices off a legitimate router so they connect to a rogue lookalike access point.
+
+**
+
+**BadUSB (Physical Interface Trust):** A hardware security exploit where a USB device's firmware is reprogrammed so it impersonates another type of device (like a keyboard) to inject commands or malware when plugged into a computer.
+  - Human Interface Device (HID) masquerading
+
+## Tools and commands
+
+`nmap`: A tool for network discovery and security auditing.
+  - What it does:
+    - Finds active devices on a network using ping sweeps, TCP/IP probes, or ARP requests.
+    - Checks which ports are open, closed, or filtered (port scanning).
+    - Identifies applications and version numbers running behind open ports.
+    - Guesses the operating system and device type based on network responses.
+    - Runs scripts for deeper service checks, vulnerability detection and network tasks.
+  - Examples:
+    - `nmap <target>` - scans the top 1,000 TCP ports on a host or IP range.
+    - `nmap -sV <target>` - detects service versions on open ports.
+    - `nmap -p- <target>` - scans all 65,535 ports.
+    - `nmap -A <target>` - runs an aggressive scan (OS detection, version detection, script scanning, and traceroute).
+  - **Only scan networks and systems you own or have explicit permission to test**
+    - Port scanning is often the first step in a cyberattack, aggressive scanning or accessing restricted services without permission can cross into criminal offenses.
+    - https://www.althingi.is/lagas/nuna/1940019.html
+  - You can install and run Nmap on Linux, Windows, and macOS. 
+  - https://nmap.org/
