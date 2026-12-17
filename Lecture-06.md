@@ -621,3 +621,8 @@ Physical Interface Trust (e.g., BadUSB)
     - https://www.althingi.is/lagas/nuna/1940019.html
   - You can install and run Nmap on Linux, Windows, and macOS. 
   - https://nmap.org/
+
+## Further Studies
+
+## Bluetooth attacks
+
