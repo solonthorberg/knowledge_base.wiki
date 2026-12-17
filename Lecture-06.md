@@ -624,5 +624,55 @@ Physical Interface Trust (e.g., BadUSB)
 
 ## Further Studies
 
-## Bluetooth attacks
+### Bluetooth attacks
 
+**Overview**
+
+| Attack | Found | Type of flaw | Where it lives | What the attacker gets |
+| :--- | :--- | :--- | :--- | :--- |
+| BlueBorne | 2017 | Implementation bugs, enabled by design choices | Several Bluetooth stacks | Code execution, data leaks, man-in-the-middle |
+| BleedingTooth | 2020 | Implementation bugs | Linux (BlueZ) | Kernel code execution, crashes, memory leaks |
+| KNOB | 2019 | Specification flaw | Bluetooth Classic (BR/EDR) | Decrypting and injecting traffic |
+| BIAS | 2020 | Specification flaw | Bluetooth Classic (BR/EDR) | Impersonating a trusted device |
+
+***
+
+**BlueBorne:** A set of eight vulnerabilities that let an attacker compromise a device over the air, without pairing or discoverable mode. The Linux one is a stack overflow in L2CAP configuration responses (kernel 2.6.32 to 4.13.1), giving remote code execution in the kernel.
+  - **What makes it possible:**
+    - L2CAP and SDP process data _before_ authentication, so anyone in range can reach their bugs.
+    - Non-discoverable devices still listen for connections if the attacker knows or derives the MAC address.
+  - **Mitigation:** Install OS and firmware updates, and turn Bluetooth off when unused.
+  - Relevant NVD records: https://nvd.nist.gov/vuln/detail/cve-2017-1000251 (Linux RCE) and https://nvd.nist.gov/vuln/detail/cve-2017-14315 (iOS LEAP).
+  - Additional resources: https://www.kb.cert.org/vuls/id/240311 
+
+***
+
+**BleedingTooth:** A set of zero-click vulnerabilities in BlueZ. The most severe, BadKarma, is reached through AMP, a rarely used feature for moving Bluetooth traffic over Wi-Fi.
+  - **What makes it possible:**
+    - Packers are parsed in the kernel (ring 0), so a memory bug gives full privleges.
+    - C requires manual bounds checking and memory intitialization.
+    - Parsing happens before authentication.
+    - AMP was compiled in and enabled by default, exposing systems that never used it.
+  - **Mitigation:** Update the kernel, or disable Bluetooth.
+  - Relevant NVD records: https://nvd.nist.gov/vuln/detail/cve-2020-12351 (BadKarma), 
+  - Additional resources: https://google.github.io/security-research/pocs/linux/bleedingtooth/writeup.html
+
+***
+
+**KNOB (Key Negotiation of Bluetooth):** An attacker forces two devices to agree on a 1-byte encryption key (256 possibilities), brute forces it, then reads or injects traffic.
+  - **What makes it possible:**
+    - The specification allowed key lengths from 1 to 16 bytes.
+    - The length negotiation had no encryption or integrity protection.
+  - **Mitigation:** Patches enforce a 7-byte minimum. One patched device is enough, since it rejects shorter keys.
+  - Relevant NVD records: https://nvd.nist.gov/vuln/detail/cve-2019-9506
+  - Additional resources: https://knobattack.com/, https://www.bluetooth.com/learn-about-bluetooth/key-attributes/bluetooth-security/statement-key-negotiation-of-bluetooth/
+
+***
+
+**BIAS (Bluetooth Impersonation Attacks):** An attacker poses as a previously paired device and passes authentication without knowing the link key.
+  - **What makes it possible:**
+    - Legacy authentication doesn't require both sides to prove their identity.
+    - Devices can switch master/slave roles without authentication.
+  - **Mitigation:** Update firmware and OS to enforce mutual authentication, disable Bluetooth when unused, and keep sensitive hardware physically secure.
+  - Relevant NVD records: https://nvd.nist.gov/vuln/detail/cve-2020-10135
+  - Additional resources: https://ieeexplore.ieee.org/document/9152758
