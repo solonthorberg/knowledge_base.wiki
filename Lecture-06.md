@@ -676,3 +676,15 @@ Physical Interface Trust (e.g., BadUSB)
   - **Mitigation:** Update firmware and OS to enforce mutual authentication, disable Bluetooth when unused, and keep sensitive hardware physically secure.
   - Relevant NVD records: https://nvd.nist.gov/vuln/detail/cve-2020-10135
   - Additional resources: https://ieeexplore.ieee.org/document/9152758
+
+### What is the best protection against Bluetooth attacks?
+
+The best protection against Bluetooth attacks is to turn Bluetooth off when not in use and to keep software and firmware updated. 
+  - Disabling Bluetooth removes exposure to proximity scans, pairing traps and protocol exploits. 
+  - Updates patch known vulnerabilities.
+
+### How to prevent or defend against attacks that use Rogue Access Points?
+
+**Individuals**
+
+**Organizations**
